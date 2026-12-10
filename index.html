@@ -1,0 +1,3219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LINGKARAN: THE MATHEMATICAL ADVENTURE</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Bangers / Permanent Marker / Space Grotesk / Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800&family=Permanent+Marker&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for crisp game icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            void: '#0d0e11',
+            forest: '#132a1c',
+            forestLight: '#1b4332',
+            maroon: '#7f1d1d',
+            maroonBright: '#991b1b',
+            gold: '#eab308',
+            amberGold: '#f59e0b',
+            mystic: '#581c87',
+            mysticBright: '#7e22ce',
+            electric: '#0ea5e9',
+            electricBright: '#38bdf8',
+            parchment: '#f4ebd0',
+          },
+          fontFamily: {
+            comic: ['"Bangers"', 'cursive'],
+            marker: ['"Permanent Marker"', 'cursive'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* =========================================================================
+       CUSTOM URBAN COMIC GRUNGE & MYSTERIOUS BOARD GAME STYLING
+       ========================================================================= */
+    :root {
+      --bg-void: #0d0e11;
+      --bg-forest: #132a1c;
+      --accent-maroon: #7f1d1d;
+      --accent-gold: #eab308;
+      --accent-purple: #581c87;
+      --accent-blue: #0ea5e9;
+    }
+
+    body {
+      background-color: #0f111a;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(16, 185, 129, 0.34) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(236, 72, 153, 0.28) 0%, transparent 40%),
+        radial-gradient(circle at 82% 84%, rgba(14, 165, 233, 0.32) 0%, transparent 44%),
+        radial-gradient(circle at 18% 85%, rgba(168, 85, 247, 0.30) 0%, transparent 44%),
+        radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.14) 0%, transparent 60%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 8px);
+    }
+
+    /* Grunge Halftone & Ink Texture Overlay - Colorful Comic Edition */
+    .grunge-card {
+      background: linear-gradient(145deg, rgba(24, 28, 44, 0.96), rgba(15, 18, 30, 0.98));
+      border: 3px solid #000000;
+      box-shadow: 6px 6px 0px #000000, inset 0 0 0 1.5px rgba(56, 189, 248, 0.35);
+      border-radius: 16px;
+      position: relative;
+    }
+
+    .grunge-card-gold {
+      background: linear-gradient(135deg, rgba(22, 46, 38, 0.96) 0%, rgba(29, 24, 54, 0.96) 52%, rgba(44, 20, 34, 0.96) 100%);
+      border: 3px solid #facc15;
+      box-shadow: 6px 6px 0px #000000, 0 0 24px rgba(250, 204, 21, 0.24), inset 0 0 0 1.5px rgba(236, 72, 153, 0.3);
+      border-radius: 16px;
+    }
+
+    /* Comic Ink Action Buttons */
+    .btn-comic {
+      border: 3px solid #000000;
+      box-shadow: 4px 4px 0px #000000;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+    }
+    .btn-comic:hover:not(:disabled) {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #000000;
+      filter: brightness(1.08);
+    }
+    .btn-comic:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #000000;
+    }
+    .btn-comic:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Comic Title Text Shadow - Crisp, Sharp & Clean Legibility */
+    .comic-title {
+      font-family: 'Bangers', cursive;
+      letter-spacing: 0.05em;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-shadow: 2px 3px 0px #000000;
+    }
+
+    .marker-tag {
+      font-family: 'Permanent Marker', cursive;
+      letter-spacing: 0.03em;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Mascot Floating & Bobbing Animation */
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-8px) rotate(1.5deg); }
+    }
+    .animate-mascot {
+      animation: mascotFloat 3.4s ease-in-out infinite;
+    }
+
+    /* Dice Shake Animation */
+    @keyframes diceRollAnim {
+      0% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-22deg) scale(1.18); }
+      40% { transform: rotate(24deg) scale(0.95); }
+      60% { transform: rotate(-18deg) scale(1.15); }
+      80% { transform: rotate(15deg) scale(1.05); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+    .dice-rolling {
+      animation: diceRollAnim 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    /* Floating XP Popup */
+    @keyframes floatUpFade {
+      0% { opacity: 0; transform: translateY(15px) scale(0.8); }
+      20% { opacity: 1; transform: translateY(0px) scale(1.1); }
+      80% { opacity: 1; transform: translateY(-28px) scale(1); }
+      100% { opacity: 0; transform: translateY(-45px) scale(0.9); }
+    }
+    .xp-toast {
+      animation: floatUpFade 1.8s ease-out forwards;
+    }
+
+    /* Board Tile Interactive Styles */
+    .board-tile-group {
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .board-tile-group:hover {
+      filter: brightness(1.22) drop-shadow(0 0 8px rgba(234, 179, 8, 0.85));
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d0e11;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #eab308;
+      border-radius: 999px;
+      border: 2px solid #0d0e11;
+    }
+
+    /* Formula Highlight Box */
+    .formula-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(14, 165, 233, 0.22), rgba(168, 85, 247, 0.22));
+      border-left: 5px solid #facc15;
+      border-top: 1px solid rgba(56, 189, 248, 0.45);
+      border-right: 1px solid rgba(236, 72, 153, 0.45);
+      border-bottom: 1px solid rgba(250, 204, 21, 0.45);
+    }
+
+    /* Print Stylesheet for Digital Certificate */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #certificate-printable, #certificate-printable * {
+        visibility: visible !important;
+      }
+      #certificate-printable {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        padding: 24px !important;
+        background: #fdf8e7 !important;
+        color: #111827 !important;
+        box-shadow: none !important;
+        border: 8px double #b45309 !important;
+        z-index: 99999 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-yellow-500 selection:text-black">
+
+  <!-- FLOATING XP / COIN NOTIFICATION CONTAINER -->
+  <div id="floating-notifications" class="fixed top-20 right-5 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- TOP GLOBAL HUD BAR (Visible when not on Welcome Page) -->
+  <header id="global-hud" class="hidden sticky top-0 z-40 bg-gradient-to-r from-[#0f172a] via-[#1e1b4b] to-[#132a1c] backdrop-blur-md border-b-4 border-black shadow-xl">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand Mini -->
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="navigateTo('menu')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-600 via-red-600 to-amber-500 border-2 border-yellow-300 flex items-center justify-center shadow">
+          <i class="fa-solid fa-compass-drafting text-white text-lg"></i>
+        </div>
+        <div>
+          <h1 class="font-comic text-xl sm:text-2xl text-yellow-300 leading-none tracking-wider">LINGKARAN</h1>
+          <p class="text-[10px] sm:text-xs text-cyan-300 font-bold tracking-widest uppercase">The Mathematical Adventure</p>
+        </div>
+      </div>
+
+      <!-- Player Stats Pills -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-3 text-xs sm:text-sm">
+        <div class="bg-emerald-800/90 border-2 border-black px-2.5 py-1 rounded-lg flex items-center gap-1.5">
+          <i class="fa-solid fa-user-astronaut text-cyan-300"></i>
+          <span id="hud-player-name" class="font-bold text-white truncate max-w-[95px] sm:max-w-[140px]">Petualang</span>
+        </div>
+        <div class="bg-purple-700/90 border-2 border-black px-2.5 py-1 rounded-lg flex items-center gap-1.5" title="Level Petualang">
+          <i class="fa-solid fa-crown text-yellow-300"></i>
+          <span id="hud-level" class="font-bold text-yellow-200">Lv.1</span>
+        </div>
+        <div class="bg-pink-700/90 border-2 border-black px-2.5 py-1 rounded-lg flex items-center gap-1.5" title="Experience Points">
+          <i class="fa-solid fa-bolt text-yellow-300"></i>
+          <span id="hud-xp" class="font-bold text-white">0 XP</span>
+        </div>
+        <div class="bg-amber-500/30 border-2 border-yellow-400 px-2.5 py-1 rounded-lg flex items-center gap-1.5" title="Koin Petualangan">
+          <i class="fa-solid fa-coins text-yellow-300"></i>
+          <span id="hud-coins" class="font-bold text-yellow-300">0</span>
+        </div>
+
+        <!-- Audio Toggle -->
+        <button id="btn-audio-toggle" onclick="toggleAudio()" class="btn-comic bg-electric text-black px-2.5 py-1.5 rounded-lg text-xs flex items-center gap-1" title="Musik Latar & Efek Suara">
+          <i id="audio-icon" class="fa-solid fa-volume-xmark"></i>
+          <span class="hidden md:inline" id="audio-label">Audio OFF</span>
+        </button>
+
+        <!-- Home / Menu Button -->
+        <button onclick="navigateTo('menu')" class="btn-comic bg-gold text-black px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5">
+          <i class="fa-solid fa-grip"></i>
+          <span>Menu Utama</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main id="app-container" class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-6">
+    <!-- Dynamic Views Rendered via JavaScript -->
+  </main>
+
+  <!-- UNIVERSAL MODAL OVERLAY (For Board Challenges, Help, Confirmations, Card Popups) -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div id="modal-box" class="grunge-card-gold w-full max-w-2xl max-h-[90vh] overflow-y-auto p-5 sm:p-7 relative my-auto">
+      <button onclick="closeModal()" class="btn-comic bg-maroonBright text-white w-9 h-9 rounded-lg flex items-center justify-center absolute top-4 right-4 z-10" aria-label="Tutup">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="border-t-2 border-white/10 bg-void/90 py-4 px-4 text-center text-xs text-slate-400 mt-auto">
+    <p class="font-semibold text-slate-300">LINGKARAN: THE MATHEMATICAL ADVENTURE — Media Pembelajaran Interaktif Matematika Wajib SMA Kelas XI</p>
+    <p class="mt-1">Materi Lingkaran • Eksplorasi Papan Petualangan, Evaluasi Otomatis & Sertifikat Digital</p>
+  </footer>
+
+  <!-- =========================================================================
+       JAVASCRIPT ENGINE: AUDIO SYNTHESIZER, MATH DATA, BOARD LOGIC & UI VIEWS
+       ========================================================================= -->
+  <script>
+    /* -------------------------------------------------------------------------
+       1. WEB AUDIO SYNTHESIZER (BACKGROUND AMBIENCE & GAME SOUND EFFECTS)
+       ------------------------------------------------------------------------- */
+    const SoundFX = {
+      ctx: null,
+      enabled: false,
+      bgmTimer: null,
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume();
+        }
+      },
+      playTone(freq = 440, type = "sine", duration = 0.15, vol = 0.12) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+          gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + duration);
+        } catch (e) {}
+      },
+      diceRoll() {
+        [240, 320, 290, 380, 460].forEach((f, i) => {
+          setTimeout(() => this.playTone(f, "square", 0.07, 0.08), i * 65);
+        });
+      },
+      step() {
+        this.playTone(340, "triangle", 0.08, 0.09);
+      },
+      correct() {
+        [523.25, 659.25, 783.99].forEach((f, i) => {
+          setTimeout(() => this.playTone(f, "triangle", 0.18, 0.14), i * 85);
+        });
+      },
+      wrong() {
+        [220, 175].forEach((f, i) => {
+          setTimeout(() => this.playTone(f, "sawtooth", 0.22, 0.1), i * 120);
+        });
+      },
+      fanfare() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          setTimeout(() => this.playTone(f, "triangle", 0.28, 0.16), i * 110);
+        });
+      },
+      startBgm() {
+        this.stopBgm();
+        const notes = [110, 130.81, 146.83, 164.81, 146.83, 130.81];
+        let step = 0;
+        this.bgmTimer = setInterval(() => {
+          if (this.enabled) {
+            this.playTone(notes[step % notes.length], "sine", 0.35, 0.035);
+            step++;
+          }
+        }, 520);
+      },
+      stopBgm() {
+        if (this.bgmTimer) {
+          clearInterval(this.bgmTimer);
+          this.bgmTimer = null;
+        }
+      }
+    };
+
+    function toggleAudio() {
+      SoundFX.enabled = !SoundFX.enabled;
+      if (SoundFX.enabled) {
+        SoundFX.init();
+        SoundFX.correct();
+        SoundFX.startBgm();
+      } else {
+        SoundFX.stopBgm();
+      }
+      const icon = document.getElementById("audio-icon");
+      const label = document.getElementById("audio-label");
+      if (icon) icon.className = `fa-solid ${SoundFX.enabled ? "fa-volume-high" : "fa-volume-xmark"}`;
+      if (label) label.textContent = SoundFX.enabled ? "Audio ON" : "Audio OFF";
+      if (appState.currentPage === "welcome") renderApp();
+    }
+
+    /* -------------------------------------------------------------------------
+       2. EDUCATIONAL CONTENT DATABASE (6 REVISED CHAPTERS, EXAMPLES, BOARD)
+       ------------------------------------------------------------------------- */
+    const CHAPTERS_DATA = [
+      {
+        id: 1,
+        code: "BAB 1",
+        title: "Definisi, Unsur-Unsur, Sudut Pusat & Sudut Keliling",
+        location: "Stasiun Pusat O & Observatorium Sudut",
+        badgeId: "circle_explorer",
+        badgeName: "Circle Explorer",
+        summary: "Memahami definisi lingkaran, unsur-unsur lingkaran (r, d, tali busur, apotema, busur, juring, tembereng), serta hubungan sudut pusat dan sudut keliling.",
+        sections: [
+          {
+            heading: "1. Definisi & Unsur-Unsur Lingkaran",
+            text: "Lingkaran adalah tempat kedudukan titik-titik pada bidang datar yang berjarak sama (jari-jari r) terhadap satu titik tertentu yang disebut titik pusat O.\n• Jari-jari (r) = d/2 dan Diameter (d) = 2r.\n• Busur: garis lengkung pada keliling lingkaran (busur minor < 180°, busur mayor > 180°).\n• Tali Busur: ruas garis yang menghubungkan dua titik pada lingkaran.\n• Apotema: ruas garis dari titik pusat O yang tegak lurus terhadap tali busur (r² = a² + (t/2)²).\n• Juring: daerah yang dibatasi dua jari-jari dan satu busur.\n• Tembereng: daerah yang dibatasi tali busur dan busurnya.",
+            formulas: ["r = d / 2", "d = 2r", "r² = a² + (t/2)²"]
+          },
+          {
+            heading: "2. Hubungan Sudut Pusat dan Sudut Keliling",
+            text: "Sudut pusat titik sudutnya berada di pusat O, sedangkan sudut keliling titik sudutnya berada pada keliling lingkaran. Jika keduanya menghadap busur yang sama, maka besar sudut pusat sama dengan dua kali besar sudut keliling.",
+            formulas: [
+              "Sudut Pusat = 2 × Sudut Keliling",
+              "Sudut Keliling = 1/2 × Sudut Pusat"
+            ]
+          },
+          {
+            heading: "3. Sifat-Sifat Sudut Keliling & Perpotongan Tali Busur",
+            text: "• Sudut-sudut keliling yang menghadap busur yang sama memiliki besar yang sama.\n• Sudut keliling yang menghadap diameter lingkaran selalu siku-siku (90°).\n• Sudut perpotongan dua tali busur di dalam lingkaran: ∠ = 1/2 × (Busur 1 + Busur 2).\n• Sudut perpotongan dua tali busur/garis potong di luar lingkaran: ∠ = 1/2 × (Busur Besar − Busur Kecil).",
+            formulas: [
+              "Menghadap Diameter: ∠Keliling = 90°",
+              "Potong di Dalam: ∠ = 1/2 × (Busur 1 + Busur 2)",
+              "Potong di Luar: ∠ = 1/2 × (Busur Besar − Busur Kecil)"
+            ]
+          }
+        ],
+        examples: [
+          {
+            title: "Hubungan Sudut Pusat dan Sudut Keliling",
+            difficulty: "Mudah",
+            known: "Sudut pusat AOB menghadap busur AB sebesar 110°. Titik C terletak pada keliling lingkaran menghadap busur AB yang sama.",
+            asked: "Tentukan besar sudut keliling ACB!",
+            steps: [
+              "Gunakan rumus hubungan sudut pusat dan sudut keliling menghadap busur yang sama:",
+              "∠ACB = 1/2 × ∠AOB = 1/2 × 110° = 55°."
+            ],
+            answer: "55°"
+          },
+          {
+            title: "Menghitung Panjang Tali Busur dengan Apotema",
+            difficulty: "Sedang",
+            known: "Lingkaran berjari-jari r = 13 cm dan panjang apotema a = 5 cm.",
+            asked: "Tentukan panjang tali busur (t)!",
+            steps: [
+              "Gunakan Teorema Pythagoras: (t/2)² = r² − a²",
+              "(t/2)² = 13² − 5² = 169 − 25 = 144 → t/2 = 12 cm.",
+              "Panjang tali busur t = 2 × 12 = 24 cm."
+            ],
+            answer: "24 cm"
+          }
+        ],
+        quickQuiz: {
+          question: "Diketahui AB adalah diameter lingkaran dan titik C terletak pada keliling lingkaran. Jika ∠CAB = 35°, maka besar ∠CBA adalah ....",
+          options: ["35°", "45°", "55°", "65°", "90°"],
+          correctIndex: 2,
+          explanation: "Karena menghadap diameter AB, maka ∠ACB = 90°. Jumlah sudut segitiga = 180°, sehingga ∠CBA = 180° − 90° − 35° = 55°."
+        }
+      },
+      {
+        id: 2,
+        code: "BAB 2",
+        title: "Segi Empat Tali Busur, Teorema Ptolemeus & Garis Singgung Dalam/Luar",
+        location: "Laboratorium Ptolemeus & Menara Singgung",
+        badgeId: "chord_tangent_pro",
+        badgeName: "Chord & Tangent Pro",
+        summary: "Menguasai sifat sudut segi empat tali busur, Teorema Ptolemeus, Power of a Point, serta Garis Singgung Persekutuan Luar (GSPL) dan Dalam (GSPD).",
+        sections: [
+          {
+            heading: "1. Segi Empat Tali Busur & Teorema Ptolemeus",
+            text: "Segi empat tali busur adalah segi empat yang keempat titik sudutnya terletak pada lingkaran. Jumlah sudut yang saling berhadapan selalu 180°. Menurut Teorema Ptolemeus, hasil perkalian kedua diagonal sama dengan jumlah perkalian dua pasang sisi berhadapan.",
+            formulas: [
+              "∠A + ∠C = 180°  dan  ∠B + ∠D = 180°",
+              "Teorema Ptolemeus: AC × BD = (AB × CD) + (AD × BC)",
+              "Power of a Point: PA × PB = PC × PD"
+            ]
+          },
+          {
+            heading: "2. Garis Singgung dari Titik di Luar & Kedudukan Dua Lingkaran",
+            text: "Garis singgung tegak lurus terhadap jari-jari di titik singgung (PT = √(OP² − r²)). Untuk dua lingkaran berjari-jari R dan r dengan jarak pusat d:\n• Saling lepas: d > R + r\n• Bersinggungan luar: d = R + r\n• Berpotongan di dua titik: |R − r| < d < R + r\n• Bersinggungan dalam: d = |R − r|",
+            formulas: ["PT = √(OP² − r²)"]
+          },
+          {
+            heading: "3. Garis Singgung Persekutuan Luar (GSPL) & Dalam (GSPD)",
+            text: "GSPL menyinggung sisi luar kedua lingkaran, sedangkan GSPD menyilang di antara kedua lingkaran (syarat GSPD: d > R + r).",
+            formulas: [
+              "GSPL: L = √(d² − (R − r)²)",
+              "GSPD: L = √(d² − (R + r)²)"
+            ]
+          }
+        ],
+        examples: [
+          {
+            title: "Teorema Ptolemeus pada Segi Empat Tali Busur",
+            difficulty: "Sedang",
+            known: "Segi empat tali busur ABCD memiliki sisi AB = 3 cm, BC = 4 cm, CD = 3 cm, AD = 4 cm, dan diagonal AC = 5 cm.",
+            asked: "Tentukan panjang diagonal BD!",
+            steps: [
+              "AC × BD = (AB × CD) + (AD × BC)",
+              "5 × BD = (3 × 3) + (4 × 4) = 9 + 16 = 25",
+              "BD = 25 / 5 = 5 cm."
+            ],
+            answer: "5 cm"
+          },
+          {
+            title: "Garis Singgung Persekutuan Luar (GSPL)",
+            difficulty: "Sedang",
+            known: "Dua lingkaran memiliki jari-jari R = 8 cm dan r = 3 cm dengan jarak kedua pusat d = 13 cm.",
+            asked: "Tentukan panjang garis singgung persekutuan luarnya!",
+            steps: [
+              "L = √(d² − (R − r)²)",
+              "L = √(13² − (8 − 3)²) = √(169 − 25) = √144 = 12 cm."
+            ],
+            answer: "12 cm"
+          },
+          {
+            title: "Garis Singgung Persekutuan Dalam (GSPD)",
+            difficulty: "Sedang",
+            known: "Dua lingkaran memiliki jari-jari R = 5 cm dan r = 4 cm dengan jarak kedua pusat d = 15 cm.",
+            asked: "Tentukan panjang garis singgung persekutuan dalamnya!",
+            steps: [
+              "L = √(d² − (R + r)²)",
+              "L = √(15² − (5 + 4)²) = √(225 − 81) = √144 = 12 cm."
+            ],
+            answer: "12 cm"
+          }
+        ],
+        quickQuiz: {
+          question: "Dua lingkaran berjari-jari 6 cm dan 2 cm memiliki jarak kedua pusat 17 cm. Panjang garis singgung persekutuan dalamnya (GSPD) adalah ....",
+          options: ["12 cm", "15 cm", "16 cm", "18 cm", "20 cm"],
+          correctIndex: 1,
+          explanation: "GSPD = √(17² − (6 + 2)²) = √(289 − 64) = √225 = 15 cm."
+        }
+      },
+      {
+        id: 3,
+        code: "BAB 3",
+        title: "Busur, Juring Lingkaran & Luas Daerah yang Diarsir",
+        location: "Karnaval Juring & Taman Arsir",
+        badgeId: "sector_architect",
+        badgeName: "Sector Architect",
+        summary: "Menghitung keliling, luas lingkaran, panjang busur, luas juring, tembereng, dan strategi menentukan luas daerah yang diarsir.",
+        sections: [
+          {
+            heading: "1. Keliling, Luas, Panjang Busur & Luas Juring",
+            text: "Gunakan π = 22/7 untuk jari-jari kelipatan 7, atau π = 3,14. Panjang busur dan luas juring sebanding dengan besar sudut pusat θ terhadap 360°.",
+            formulas: [
+              "Keliling: K = 2πr   |   Luas: L = πr²",
+              "Panjang Busur = (θ / 360°) × 2πr",
+              "Luas Juring = (θ / 360°) × πr²"
+            ]
+          },
+          {
+            heading: "2. Luas Tembereng & Strategi Luas Daerah yang Diarsir",
+            text: "Untuk menghitung luas daerah yang diarsir pada gabungan bangun datar dan lingkaran, gunakan prinsip penjumlahan atau pengurangan luas bangun penyusunnya:\n• Luas Tembereng = Luas Juring − Luas Segitiga (1/2 × r² × sin θ).\n• Daerah diarsir di dalam persegi bersisi s = 2r: L_arsir = s² − πr².\n• Daerah irisan dua juring/daun (lensa): L_daun = 2 × Luas Tembereng 90° = 2 × (1/4 πr² − 1/2 r²).",
+            formulas: [
+              "Luas Tembereng = (θ/360° × πr²) − (1/2 × r² × sin θ)",
+              "L_arsir (Persegi − Lingkaran) = s² − πr²",
+              "L_arsir (Cincin / Anulus) = π(R² − r²)"
+            ]
+          }
+        ],
+        examples: [
+          {
+            title: "Panjang Busur dan Luas Juring",
+            difficulty: "Mudah",
+            known: "Sebuah lingkaran memiliki jari-jari r = 21 cm dan sudut pusat θ = 120° (π = 22/7).",
+            asked: "Tentukan panjang busur dan luas juringnya!",
+            steps: [
+              "Panjang busur = (120/360) × 2 × (22/7) × 21 = (1/3) × 132 = 44 cm.",
+              "Luas juring = (120/360) × (22/7) × 21² = (1/3) × 1.386 = 462 cm²."
+            ],
+            answer: "Panjang busur = 44 cm dan Luas juring = 462 cm²"
+          },
+          {
+            title: "Luas Daerah yang Diarsir (Persegi dan Lingkaran)",
+            difficulty: "Sedang",
+            known: "Sebuah lingkaran menyinggung keempat sisi bagian dalam sebuah persegi yang memiliki panjang sisi s = 14 cm (sehingga r = 7 cm).",
+            asked: "Tentukan luas daerah di dalam persegi namun di luar lingkaran (daerah arsir)!",
+            steps: [
+              "Luas persegi = s × s = 14 × 14 = 196 cm².",
+              "Luas lingkaran = πr² = (22/7) × 7² = 154 cm².",
+              "Luas daerah yang diarsir = L_persegi − L_lingkaran = 196 − 154 = 42 cm²."
+            ],
+            answer: "42 cm²"
+          },
+          {
+            title: "Luas Daerah Tembereng (Sudut 90°)",
+            difficulty: "Sedang",
+            known: "Sebuah juring lingkaran berjari-jari r = 14 cm memiliki sudut pusat θ = 90°.",
+            asked: "Tentukan luas tembereng yang terbentuk!",
+            steps: [
+              "Luas juring = (90/360) × (22/7) × 14² = 1/4 × 616 = 154 cm².",
+              "Luas segitiga siku-siku = 1/2 × 14 × 14 = 98 cm².",
+              "Luas tembereng = 154 − 98 = 56 cm²."
+            ],
+            answer: "56 cm²"
+          }
+        ],
+        quickQuiz: {
+          question: "Dua lingkaran konsentris (sepusat) memiliki jari-jari luar R = 10 cm dan jari-jari dalam r = 6 cm. Luas daerah cincin yang diarsir di antara kedua lingkaran adalah ....",
+          options: ["16π cm²", "36π cm²", "64π cm²", "100π cm²", "136π cm²"],
+          correctIndex: 2,
+          explanation: "Luas daerah cincin arsir = π(R² − r²) = π(10² − 6²) = π(100 − 36) = 64π cm²."
+        }
+      },
+      {
+        id: 4,
+        code: "BAB 4",
+        title: "Persamaan Lingkaran Pusat O(0,0), Pusat P(a,b) & Bentuk Umum",
+        location: "Koordinat Kartesius & Istana Aljabar",
+        badgeId: "equation_master",
+        badgeName: "Equation Master",
+        summary: "Menentukan persamaan lingkaran berpusat di O(0,0), P(a,b), serta mengonversi bentuk umum x² + y² + Ax + By + C = 0 untuk mencari pusat dan jari-jari.",
+        sections: [
+          {
+            heading: "1. Persamaan Lingkaran Berpusat di O(0, 0)",
+            text: "Berdasarkan definisi lingkaran dan rumus jarak dua titik pada bidang Kartesius, lingkaran dengan pusat O(0, 0) dan jari-jari r memiliki persamaan baku:",
+            formulas: ["x² + y² = r²"]
+          },
+          {
+            heading: "2. Persamaan Lingkaran Berpusat di P(a, b)",
+            text: "Jika titik pusat lingkaran digeser ke koordinat P(a, b) dengan jari-jari r, maka persamaan bakunya adalah:",
+            formulas: ["(x − a)² + (y − b)² = r²"]
+          },
+          {
+            heading: "3. Bentuk Umum Persamaan Lingkaran",
+            text: "Dengan menjabarkan persamaan baku (x − a)² + (y − b)² = r², diperoleh bentuk umum persamaan lingkaran beserta rumus menentukan titik pusat P dan jari-jari r:",
+            formulas: [
+              "Bentuk Umum: x² + y² + Ax + By + C = 0",
+              "Titik Pusat: P(−1/2 A, −1/2 B)",
+              "Jari-jari: r = √[(−1/2 A)² + (−1/2 B)² − C]"
+            ]
+          }
+        ],
+        examples: [
+          {
+            title: "Persamaan Lingkaran Pusat P(a, b) Melalui Titik",
+            difficulty: "Sedang",
+            known: "Sebuah lingkaran berpusat di P(2, −3) dan melalui titik Q(5, 1).",
+            asked: "Tentukan persamaan baku dan bentuk umum lingkaran tersebut!",
+            steps: [
+              "Hitung kuadrat jari-jari r² = (5 − 2)² + (1 − (−3))² = 3² + 4² = 9 + 16 = 25.",
+              "Persamaan baku: (x − 2)² + (y + 3)² = 25.",
+              "Jabarkan menjadi bentuk umum: (x² − 4x + 4) + (y² + 6y + 9) − 25 = 0 → x² + y² − 4x + 6y − 12 = 0."
+            ],
+            answer: "(x − 2)² + (y + 3)² = 25 atau x² + y² − 4x + 6y − 12 = 0"
+          },
+          {
+            title: "Menentukan Pusat dan Jari-jari dari Bentuk Umum",
+            difficulty: "Mudah",
+            known: "Persamaan umum lingkaran: x² + y² − 6x + 8y − 11 = 0 (A = −6, B = 8, C = −11).",
+            asked: "Tentukan koordinat titik pusat dan panjang jari-jarinya!",
+            steps: [
+              "Titik pusat P(−1/2 A, −1/2 B) = P(−1/2(−6), −1/2(8)) = P(3, −4).",
+              "Jari-jari r = √[3² + (−4)² − (−11)] = √(9 + 16 + 11) = √36 = 6."
+            ],
+            answer: "Pusat P(3, −4) dan jari-jari r = 6"
+          }
+        ],
+        quickQuiz: {
+          question: "Titik pusat dan jari-jari lingkaran dengan persamaan x² + y² + 4x − 10y + 13 = 0 berturut-turut adalah ....",
+          options: [
+            "P(−2, 5) dan r = 4",
+            "P(2, −5) dan r = 4",
+            "P(−2, 5) dan r = 16",
+            "P(4, −10) dan r = 4",
+            "P(−2, −5) dan r = 6"
+          ],
+          correctIndex: 0,
+          explanation: "Pusat P(−4/2, −(−10)/2) = P(−2, 5). Jari-jari r = √[(−2)² + 5² − 13] = √(4 + 25 − 13) = √16 = 4."
+        }
+      },
+      {
+        id: 5,
+        code: "BAB 5",
+        title: "Kedudukan Titik dan Garis Terhadap Lingkaran",
+        location: "Radar Kuasa Titik & Simpang Diskriminan",
+        badgeId: "position_navigator",
+        badgeName: "Position Navigator",
+        summary: "Menganalisis posisi titik (di dalam, pada, di luar lingkaran) menggunakan kuasa titik serta kedudukan garis terhadap lingkaran melalui diskriminan D.",
+        sections: [
+          {
+            heading: "1. Kedudukan Titik T(x₁, y₁) Terhadap Lingkaran",
+            text: "Substitusikan koordinat titik T(x₁, y₁) ke ruas kiri persamaan lingkaran untuk memperoleh nilai kuasa titik (K):\n• Jika K < r² (atau x₁² + y₁² + Ax₁ + By₁ + C < 0) → Titik berada DI DALAM lingkaran.\n• Jika K = r² (atau x₁² + y₁² + Ax₁ + By₁ + C = 0) → Titik terletak PADA lingkaran.\n• Jika K > r² (atau x₁² + y₁² + Ax₁ + By₁ + C > 0) → Titik berada DI LUAR lingkaran.",
+            formulas: [
+              "K < r² → Di dalam lingkaran",
+              "K = r² → Pada keliling lingkaran",
+              "K > r² → Di luar lingkaran"
+            ]
+          },
+          {
+            heading: "2. Kedudukan Garis y = mx + n Terhadap Lingkaran",
+            text: "Substitusikan persamaan garis y = mx + n ke dalam persamaan lingkaran sehingga terbentuk persamaan kuadrat ax² + bx + c = 0, lalu hitung nilai Diskriminan (D = b² − 4ac):\n• D > 0 → Garis memotong lingkaran di DUA titik berlainan.\n• D = 0 → Garis MENYINGGUNG lingkaran di satu titik.\n• D < 0 → Garis TIDAK memotong maupun menyinggung lingkaran (di luar).",
+            formulas: [
+              "Diskriminan: D = b² − 4ac",
+              "D > 0 (Memotong 2 titik) | D = 0 (Menyinggung) | D < 0 (Tidak memotong)"
+            ]
+          }
+        ],
+        examples: [
+          {
+            title: "Menentukan Kedudukan Titik Terhadap Lingkaran",
+            difficulty: "Mudah",
+            known: "Titik A(3, 4) dan lingkaran L ≡ x² + y² = 36 (r² = 36).",
+            asked: "Tentukan kedudukan titik A terhadap lingkaran L!",
+            steps: [
+              "Substitusikan A(3, 4) ke ruas kiri: K = 3² + 4² = 9 + 16 = 25.",
+              "Bandingkan K dengan r²: karena 25 < 36 (K < r²), maka titik A berada di dalam lingkaran."
+            ],
+            answer: "Titik A(3, 4) berada di dalam lingkaran"
+          },
+          {
+            title: "Kedudukan Garis Terhadap Lingkaran Menggunakan Diskriminan",
+            difficulty: "Sedang",
+            known: "Garis g ≡ y = x + 2 dan lingkaran L ≡ x² + y² = 10.",
+            asked: "Tentukan kedudukan garis g terhadap lingkaran L!",
+            steps: [
+              "Substitusi y = x + 2 ke lingkaran: x² + (x + 2)² = 10 → x² + x² + 4x + 4 − 10 = 0.",
+              "Diperoleh persamaan kuadrat: 2x² + 4x − 6 = 0 (a = 2, b = 4, c = −6).",
+              "Hitung D = b² − 4ac = 4² − 4(2)(−6) = 16 + 48 = 64.",
+              "Karena D = 64 > 0, garis memotong lingkaran di dua titik."
+            ],
+            answer: "Garis memotong lingkaran di dua titik"
+          }
+        ],
+        quickQuiz: {
+          question: "Jika garis y = 2x + c menyinggung lingkaran x² + y² = 20, maka syarat nilai diskriminan D dari persamaan kuadrat hasil substitusinya adalah ....",
+          options: ["D < 0", "D = 0", "D > 0", "D ≥ 0", "D = 1"],
+          correctIndex: 1,
+          explanation: "Syarat suatu garis menyinggung lingkaran tepat di satu titik adalah nilai diskriminan D = 0."
+        }
+      },
+      {
+        id: 6,
+        code: "BAB 6",
+        title: "Persamaan Garis Singgung Lingkaran (Titik, Gradien & Garis Polar)",
+        location: "Benteng Garis Singgung & Altar Polar",
+        badgeId: "tangent_polar_lord",
+        badgeName: "Tangent & Polar Lord",
+        summary: "Menentukan Persamaan Garis Singgung Lingkaran (PGSL) melalui titik pada lingkaran (bagi adil), bergradien m, dan dari titik di luar lingkaran menggunakan Garis Polar.",
+        sections: [
+          {
+            heading: "1. PGSL Melalui Titik T(x₁, y₁) PADA Lingkaran (Aturan Bagi Adil)",
+            text: "Gunakan metode bagi adil dengan mengganti x² → x₁x, y² → y₁y, x → 1/2(x + x₁), dan y → 1/2(y + y₁):",
+            formulas: [
+              "Pusat O(0,0): x₁x + y₁y = r²",
+              "Pusat P(a,b): (x₁ − a)(x − a) + (y₁ − b)(y − b) = r²",
+              "Bentuk Umum: x₁x + y₁y + 1/2 A(x + x₁) + 1/2 B(y + y₁) + C = 0"
+            ]
+          },
+          {
+            heading: "2. PGSL dengan Gradien m Diketahui",
+            text: "Jika garis singgung memiliki kemiringan/gradien m (atau sejajar/tegak lurus dengan garis lain), gunakan rumus berikut:",
+            formulas: [
+              "Pusat O(0,0): y = mx ± r√(1 + m²)",
+              "Pusat P(a,b): (y − b) = m(x − a) ± r√(1 + m²)"
+            ]
+          },
+          {
+            heading: "3. PGSL dari Titik Q(x₁, y₁) DI LUAR Lingkaran (Garis Polar / Kutub)",
+            text: "Jika titik Q(x₁, y₁) berada di luar lingkaran, langkah penyelesaiannya:\n1) Bentuk persamaan Garis Polar (kutub) menggunakan aturan bagi adil: x₁x + y₁y = r² (atau sesuai bentuk lingkarannya).\n2) Substitusikan persamaan garis polar ke persamaan lingkaran untuk memperoleh dua titik singgung S₁ dan S₂.\n3) Buat persamaan garis singgung melalui masing-masing titik singgung S₁ dan S₂ (atau gunakan rumus gradien melalui Q).",
+            formulas: [
+              "Persamaan Garis Polar Pusat O(0,0): x₁x + y₁y = r²",
+              "Persamaan Garis Polar Pusat P(a,b): (x₁ − a)(x − a) + (y₁ − b)(y − b) = r²"
+            ]
+          }
+        ],
+        examples: [
+          {
+            title: "PGSL Melalui Titik pada Lingkaran",
+            difficulty: "Mudah",
+            known: "Lingkaran x² + y² = 25 dan titik T(3, −4) terletak pada lingkaran (3² + (−4)² = 25).",
+            asked: "Tentukan persamaan garis singgung lingkaran di titik T(3, −4)!",
+            steps: [
+              "Gunakan rumus bagi adil pusat O(0,0): x₁x + y₁y = r²",
+              "Substitusikan x₁ = 3, y₁ = −4, r² = 25 → 3x − 4y = 25."
+            ],
+            answer: "3x − 4y = 25 (atau 3x − 4y − 25 = 0)"
+          },
+          {
+            title: "PGSL dengan Gradien m",
+            difficulty: "Sedang",
+            known: "Lingkaran (x − 1)² + (y + 2)² = 9 (pusat P(1, −2), r = 3) dan gradien m = 4/3.",
+            asked: "Tentukan persamaan garis singgungnya!",
+            steps: [
+              "y − b = m(x − a) ± r√(1 + m²)",
+              "y + 2 = (4/3)(x − 1) ± 3√(1 + 16/9) = (4/3)(x − 1) ± 3(5/3)",
+              "y + 2 = (4/3)(x − 1) ± 5 → kalikan 3: 3y + 6 = 4x − 4 ± 15.",
+              "Diperoleh dua garis singgung: 4x − 3y + 5 = 0 dan 4x − 3y − 25 = 0."
+            ],
+            answer: "4x − 3y + 5 = 0 dan 4x − 3y − 25 = 0"
+          },
+          {
+            title: "PGSL dari Titik di Luar Lingkaran (Metode Garis Polar)",
+            difficulty: "Sulit",
+            known: "Titik Q(7, 1) berada di luar lingkaran x² + y² = 25 (7² + 1² = 50 > 25).",
+            asked: "Tentukan persamaan garis singgung lingkaran dari titik Q(7, 1)!",
+            steps: [
+              "Langkah 1 (Garis Polar): 7x + 1y = 25 → y = 25 − 7x.",
+              "Langkah 2 (Substitusi ke lingkaran): x² + (25 − 7x)² = 25 → x² + 625 − 350x + 49x² = 25.",
+              "50x² − 350x + 600 = 0 (bagi 50) → x² − 7x + 12 = 0 → (x − 3)(x − 4) = 0.",
+              "Untuk x₁ = 3 → y₁ = 25 − 21 = 4 (Titik S₁(3, 4)). PGSL 1: 3x + 4y = 25.",
+              "Untuk x₂ = 4 → y₂ = 25 − 28 = −3 (Titik S₂(4, −3)). PGSL 2: 4x − 3y = 25."
+            ],
+            answer: "3x + 4y = 25 dan 4x − 3y = 25"
+          }
+        ],
+        quickQuiz: {
+          question: "Persamaan garis singgung lingkaran x² + y² = 13 yang melalui titik (−2, 3) pada lingkaran tersebut adalah ....",
+          options: [
+            "−2x + 3y = 13",
+            "2x + 3y = 13",
+            "3x − 2y = 13",
+            "−2x − 3y = 13",
+            "3x + 2y = 13"
+          ],
+          correctIndex: 0,
+          explanation: "Titik (−2)² + 3² = 13 terletak pada lingkaran, sehingga persamaan garis singgungnya x₁x + y₁y = r² → −2x + 3y = 13."
+        }
+      }
+    ];
+
+    /* -------------------------------------------------------------------------
+       3. EVALUATION QUESTIONS DATABASE (10 MULTIPLE CHOICE + 4 ESSAYS)
+       ------------------------------------------------------------------------- */
+    const EVAL_MCQ = [
+      {
+        id: 1,
+        topic: "Unsur & Sudut Keliling (Bab 1)",
+        question: "Sudut pusat AOB menghadap busur AB sebesar 130°. Besar sudut keliling ACB yang menghadap busur AB yang sama adalah ....",
+        options: ["55°", "60°", "65°", "130°", "260°"],
+        correct: 2,
+        explanation: "Sudut keliling = 1/2 × sudut pusat = 1/2 × 130° = 65°."
+      },
+      {
+        id: 2,
+        topic: "Segi Empat Tali Busur (Bab 2)",
+        question: "Sebuah segi empat ABCD merupakan segi empat tali busur. Jika sudut A = 108°, maka besar sudut C yang berhadapan dengannya adalah ....",
+        options: ["62°", "72°", "82°", "98°", "108°"],
+        correct: 1,
+        explanation: "Jumlah sudut berhadapan segi empat tali busur adalah 180°. ∠C = 180° − 108° = 72°."
+      },
+      {
+        id: 3,
+        topic: "Teorema Ptolemeus (Bab 2)",
+        question: "Pada segi empat tali busur ABCD, diketahui AB = 3 cm, BC = 4 cm, CD = 3 cm, AD = 4 cm, dan diagonal AC = 5 cm. Panjang diagonal BD adalah ....",
+        options: ["3 cm", "4 cm", "5 cm", "6 cm", "7 cm"],
+        correct: 2,
+        explanation: "Teorema Ptolemeus: AC × BD = (AB × CD) + (AD × BC) → 5 × BD = (3×3) + (4×4) = 25 → BD = 5 cm."
+      },
+      {
+        id: 4,
+        topic: "Garis Singgung Persekutuan Luar (Bab 2)",
+        question: "Dua lingkaran memiliki jari-jari 9 cm dan 4 cm dengan jarak kedua pusat 13 cm. Panjang garis singgung persekutuan luarnya (GSPL) adalah ....",
+        options: ["5 cm", "8 cm", "10 cm", "12 cm", "13 cm"],
+        correct: 3,
+        explanation: "GSPL = √(d² − (R − r)²) = √(13² − (9 − 4)²) = √(169 − 25) = √144 = 12 cm."
+      },
+      {
+        id: 5,
+        topic: "Busur & Juring Lingkaran (Bab 3)",
+        question: "Sebuah lingkaran berjari-jari 14 cm memiliki sudut pusat 90°. Luas juringnya adalah ....",
+        options: ["44 cm²", "77 cm²", "154 cm²", "308 cm²", "616 cm²"],
+        correct: 2,
+        explanation: "Luas juring = (90°/360°) × (22/7) × 14² = (1/4) × 616 = 154 cm²."
+      },
+      {
+        id: 6,
+        topic: "Luas Daerah yang Diarsir (Bab 3)",
+        question: "Sebuah lingkaran dengan jari-jari 7 cm berada tepat di dalam persegi bersisi 14 cm. Luas daerah di dalam persegi namun di luar lingkaran (daerah arsir) adalah ....",
+        options: ["28 cm²", "42 cm²", "56 cm²", "154 cm²", "196 cm²"],
+        correct: 1,
+        explanation: "Luas daerah arsir = Luas persegi − Luas lingkaran = (14 × 14) − (22/7 × 7²) = 196 − 154 = 42 cm²."
+      },
+      {
+        id: 7,
+        topic: "Persamaan Lingkaran Pusat P(a,b) (Bab 4)",
+        question: "Persamaan lingkaran yang berpusat di titik P(−2, 3) dan berjari-jari 4 adalah ....",
+        options: [
+          "(x − 2)² + (y + 3)² = 16",
+          "(x + 2)² + (y − 3)² = 16",
+          "(x + 2)² + (y − 3)² = 4",
+          "(x − 2)² + (y − 3)² = 16",
+          "(x + 2)² + (y + 3)² = 8"
+        ],
+        correct: 1,
+        explanation: "(x − a)² + (y − b)² = r² → (x − (−2))² + (y − 3)² = 4² → (x + 2)² + (y − 3)² = 16."
+      },
+      {
+        id: 8,
+        topic: "Bentuk Umum Lingkaran (Bab 4)",
+        question: "Koordinat titik pusat dan jari-jari lingkaran x² + y² − 8x + 6y − 11 = 0 adalah ....",
+        options: [
+          "P(4, −3) dan r = 6",
+          "P(−4, 3) dan r = 6",
+          "P(4, −3) dan r = 36",
+          "P(8, −6) dan r = 6",
+          "P(4, 3) dan r = 5"
+        ],
+        correct: 0,
+        explanation: "Pusat P(−(−8)/2, −6/2) = P(4, −3). Jari-jari r = √(4² + (−3)² − (−11)) = √(16 + 9 + 11) = √36 = 6."
+      },
+      {
+        id: 9,
+        topic: "Kedudukan Titik & Garis (Bab 5)",
+        question: "Kedudukan titik T(4, 3) terhadap lingkaran L ≡ x² + y² = 20 adalah ....",
+        options: [
+          "Di dalam lingkaran",
+          "Tepat pada keliling lingkaran",
+          "Di luar lingkaran",
+          "Berimpit dengan titik pusat",
+          "Tidak dapat ditentukan"
+        ],
+        correct: 2,
+        explanation: "Kuasa titik K = 4² + 3² = 16 + 9 = 25. Karena 25 > 20 (K > r²), maka titik T(4, 3) berada di luar lingkaran."
+      },
+      {
+        id: 10,
+        topic: "Persamaan Garis Singgung Lingkaran (Bab 6)",
+        question: "Persamaan garis singgung lingkaran x² + y² = 25 yang melalui titik T(−3, 4) pada lingkaran adalah ....",
+        options: [
+          "3x + 4y = 25",
+          "−3x + 4y = 25",
+          "4x − 3y = 25",
+          "−3x − 4y = 25",
+          "3x − 4y = 25"
+        ],
+        correct: 1,
+        explanation: "Menggunakan rumus bagi adil x₁x + y₁y = r² pada titik (−3, 4) diperoleh −3x + 4y = 25."
+      }
+    ];
+
+    const EVAL_ESSAYS = [
+      {
+        id: 1,
+        topic: "Garis Singgung Persekutuan Dalam (Bab 2)",
+        prompt: "Dua lingkaran memiliki jari-jari R = 5 cm dan r = 4 cm. Jika jarak antara kedua titik pusatnya adalah 15 cm, tentukan panjang garis singgung persekutuan dalamnya (GSPD)!",
+        placeholder: "Tuliskan langkah perhitungan GSPD...",
+        requiredNumbers: ["12"],
+        stepKeywords: ["15", "5", "4", "9", "225", "81", "144", "akar"],
+        solution: "L = √(d² − (R + r)²) = √(15² − (5 + 4)²) = √(225 − 81) = √144 = 12 cm."
+      },
+      {
+        id: 2,
+        topic: "Juring & Luas Daerah yang Diarsir (Bab 3)",
+        prompt: "Sebuah lingkaran berjari-jari r = 14 cm memiliki sudut pusat 90° (gunakan π = 22/7).\nTentukan:\na. Panjang busur lingkaran.\nb. Luas juring lingkaran.\nc. Luas tembereng (daerah yang diarsir antara busur dan tali busur).",
+        placeholder: "Tuliskan langkah perhitungan a, b, dan c...",
+        requiredNumbers: ["22", "154", "56"],
+        stepKeywords: ["90", "360", "14", "154", "98", "56", "juring", "segitiga"],
+        solution: "a. Panjang busur = (90/360) × 2 × (22/7) × 14 = 1/4 × 88 = 22 cm.\nb. Luas juring = (90/360) × (22/7) × 14² = 1/4 × 616 = 154 cm².\nc. Luas segitiga = 1/2 × 14 × 14 = 98 cm², maka Luas tembereng = 154 − 98 = 56 cm²."
+      },
+      {
+        id: 3,
+        topic: "Bentuk Umum Persamaan Lingkaran (Bab 4)",
+        prompt: "Diketahui bentuk umum persamaan lingkaran: x² + y² − 6x + 8y − 11 = 0.\nTentukan:\na. Koordinat titik pusat lingkaran P(a, b).\nb. Panjang jari-jari lingkaran (r).",
+        placeholder: "Tuliskan langkah mencari pusat dan jari-jari...",
+        requiredNumbers: ["3", "-4", "6"],
+        stepKeywords: ["pusat", "jari", "3", "4", "9", "16", "11", "36"],
+        solution: "a. Titik pusat P(−1/2(−6), −1/2(8)) = P(3, −4).\nb. Jari-jari r = √(3² + (−4)² − (−11)) = √(9 + 16 + 11) = √36 = 6."
+      },
+      {
+        id: 4,
+        topic: "Garis Singgung dari Titik di Luar Lingkaran / Polar (Bab 6)",
+        prompt: "Titik Q(7, 1) terletak di luar lingkaran x² + y² = 25.\nTentukan:\na. Persamaan garis polar (kutub) dari titik Q terhadap lingkaran.\nb. Kedua persamaan garis singgung lingkaran yang ditarik melalui titik Q(7, 1)!",
+        placeholder: "Tuliskan persamaan garis polar, titik singgung, dan kedua PGSL...",
+        requiredNumbers: ["25", "3", "4"],
+        stepKeywords: ["7x", "25", "polar", "3x", "4y", "4x", "3y"],
+        solution: "a. Persamaan garis polar dari Q(7, 1): 7x + y = 25 (atau y = 25 − 7x).\nb. Substitusi ke x² + y² = 25 → x² + (25 − 7x)² = 25 → x² − 7x + 12 = 0 → x = 3 atau x = 4.\nTitik singgungnya S₁(3, 4) dan S₂(4, −3).\nJadi persamaan garis singgungnya adalah 3x + 4y = 25 dan 4x − 3y = 25."
+      }
+    ];
+
+    /* -------------------------------------------------------------------------
+       4. 30 WINDING BOARD TILES (Jumanji + Arkham Horror + Urban Grunge Theme)
+       ------------------------------------------------------------------------- */
+    const BOARD_TILES = [
+      { id: 1, type: "start", name: "GERBANG START", short: "START", color: "#eab308", icon: "fa-flag-checkered", desc: "Titik awal petualangan kota misterius Lingkaran! Lewati untuk bonus +20 Koin." },
+      { id: 2, type: "property", chapter: 1, name: "Stasiun Pusat O", short: "MATERI 1", color: "#0284c7", icon: "fa-book-open", desc: "Property Materi Bab 1: Definisi, Unsur, Sudut Pusat & Sudut Keliling." },
+      { id: 3, type: "quiz", cardType: "Knowledge Card", name: "Observatorium Sudut", short: "QUIZ", color: "#9333ea", icon: "fa-circle-question", desc: "Knowledge Card: Uji pemahaman unsur, sudut pusat & sudut keliling." },
+      { id: 4, type: "calc", cardType: "Calculation Card", name: "Bengkel Tali Busur", short: "HITUNG", color: "#e11d48", icon: "fa-calculator", desc: "Calculation Card: Tantangan hitung sudut keliling & apotema." },
+      { id: 5, type: "mystery", cardType: "Mystery Card", name: "Kabut Misteri", short: "MISTERI", color: "#c026d3", icon: "fa-hat-wizard", desc: "Mystery Card: Kartu kejutan takdir dari lorong gelap!" },
+      { id: 6, type: "bonus", name: "Peti Emas Pi", short: "BONUS", color: "#f59e0b", icon: "fa-gem", desc: "Bonus Point! Dapatkan +25 Koin dan +15 XP." },
+      { id: 7, type: "property", chapter: 2, name: "Lab Ptolemeus", short: "MATERI 2", color: "#0891b2", icon: "fa-book-open", desc: "Property Materi Bab 2: Segi Empat Tali Busur, Ptolemeus & GSPL/GSPD." },
+      { id: 8, type: "minigame", name: "Arena Ptolemeus", short: "MINI GAME", color: "#10b981", icon: "fa-gamepad", desc: "Mini Game Kilat: Taklukkan soal segi empat tali busur & GSPL!" },
+      { id: 9, type: "penalty", name: "Jebakan Siklik", short: "PENALTY", color: "#9f1239", icon: "fa-skull-crossbones", desc: "Penalty! Terjebak kabut tali busur — jawab soal penyelamat atau mundur 2 langkah!" },
+      { id: 10, type: "quiz", cardType: "Knowledge Card", name: "Jembatan GSPD", short: "QUIZ", color: "#7c3aed", icon: "fa-circle-question", desc: "Knowledge Card: Tantangan garis singgung dalam & luar lingkaran." },
+      { id: 11, type: "property", chapter: 3, name: "Karnaval Juring", short: "MATERI 3", color: "#0284c7", icon: "fa-book-open", desc: "Property Materi Bab 3: Busur, Juring & Luas Daerah yang Diarsir." },
+      { id: 12, type: "mystery", cardType: "Mystery Card", name: "Simpang Takdir", short: "MISTERI", color: "#db2777", icon: "fa-hat-wizard", desc: "Mystery Card: Ambil kartu kejutan misterius!" },
+      { id: 13, type: "calc", cardType: "Calculation Card", name: "Taman Arsir", short: "HITUNG", color: "#ea580c", icon: "fa-calculator", desc: "Calculation Card: Hitung panjang busur, juring & luas daerah arsir." },
+      { id: 14, type: "bonus", name: "Air Mancur Euler", short: "BONUS", color: "#eab308", icon: "fa-coins", desc: "Bonus Point! Temuan koin kuno +30 Koin & +15 XP." },
+      { id: 15, type: "reflection", name: "Pos Refleksi I", short: "REFLEKSI", color: "#0d9488", icon: "fa-lightbulb", desc: "Reflection Point: Catat kilas balik pemahamanmu untuk +15 XP." },
+      { id: 16, type: "property", chapter: 4, name: "Istana Kartesius", short: "MATERI 4", color: "#2563eb", icon: "fa-book-open", desc: "Property Materi Bab 4: Persamaan Lingkaran O(0,0), P(a,b) & Bentuk Umum." },
+      { id: 17, type: "quiz", cardType: "Challenge Card", name: "Gerbang Aljabar", short: "CHALLENGE", color: "#e11d48", icon: "fa-fire", desc: "Challenge Card: Tantangan titik pusat & jari-jari bentuk umum!" },
+      { id: 18, type: "penalty", name: "Rawa Kuadrat", short: "PENALTY", color: "#be123c", icon: "fa-triangle-exclamation", desc: "Penalty! Terjebak persamaan kuadrat — selesaikan soal penyelamat!" },
+      { id: 19, type: "minigame", name: "Radar Kuasa Titik", short: "MINI GAME", color: "#059669", icon: "fa-stopwatch", desc: "Mini Game Kilat: Tentukan posisi titik di dalam, pada, atau di luar lingkaran!" },
+      { id: 20, type: "mystery", cardType: "Mystery Card", name: "Ruang Rahasia", short: "MISTERI", color: "#c026d3", icon: "fa-hat-wizard", desc: "Mystery Card: Kejutan dari arsip rahasia kota!" },
+      { id: 21, type: "property", chapter: 5, name: "Menara Diskriminan", short: "MATERI 5", color: "#0284c7", icon: "fa-book-open", desc: "Property Materi Bab 5: Kedudukan Titik dan Garis Terhadap Lingkaran." },
+      { id: 22, type: "calc", cardType: "Challenge Card", name: "Simpang D = 0", short: "CHALLENGE", color: "#f97316", icon: "fa-fire", desc: "Challenge Card: Analisis kedudukan garis menggunakan Diskriminan!" },
+      { id: 23, type: "quiz", cardType: "Knowledge Card", name: "Pos Kuasa Titik", short: "QUIZ", color: "#8b5cf6", icon: "fa-circle-question", desc: "Knowledge Card: Uji syarat memotong, menyinggung & tidak memotong." },
+      { id: 24, type: "bonus", name: "Harta Karun Gradien", short: "BONUS", color: "#f59e0b", icon: "fa-trophy", desc: "Bonus Point! Dapatkan +35 Koin dan +20 XP." },
+      { id: 25, type: "property", chapter: 6, name: "Benteng Garis Singgung", short: "MATERI 6", color: "#0891b2", icon: "fa-book-open", desc: "Property Materi Bab 6: PGSL Melalui Titik, Gradien & Garis Polar." },
+      { id: 26, type: "mystery", cardType: "Mystery Card", name: "Portal Kutub Polar", short: "MISTERI", color: "#ec4899", icon: "fa-hat-wizard", desc: "Mystery Card: Portal misterius menentukan langkahmu!" },
+      { id: 27, type: "calc", cardType: "Challenge Card", name: "Altar Garis Polar", short: "CHALLENGE", color: "#dc2626", icon: "fa-fire", desc: "Challenge Card: Tantangan puncak persamaan garis singgung lingkaran!" },
+      { id: 28, type: "penalty", name: "Badai Gravitasi", short: "PENALTY", color: "#9f1239", icon: "fa-bolt", desc: "Penalty! Badai mengguncang pion — selesaikan soal agar tidak mundur!" },
+      { id: 29, type: "reflection", name: "Pos Refleksi Akhir", short: "REFLEKSI", color: "#14b8a6", icon: "fa-feather-pointed", desc: "Reflection Point: Siapkan diri menuju gerbang puncak!" },
+      { id: 30, type: "finish", name: "PUNCAK MASTER OF CIRCLES", short: "FINISH", color: "#eab308", icon: "fa-crown", desc: "FINISH! Raih gelar MASTER OF CIRCLES dan +100 XP!" }
+    ];
+
+    /* -------------------------------------------------------------------------
+       5. CARD DECKS FOR MONOPOLY BOARD CHALLENGES (SYNCED WITH 6 REVISED CHAPTERS)
+       ------------------------------------------------------------------------- */
+    const BOARD_CHALLENGES = {
+      knowledge: [
+        { q: "Besar sudut keliling yang menghadap diameter lingkaran selalu ....", opts: ["45°", "60°", "90°", "180°"], ans: 2, xp: 10, exp: "Sudut keliling menghadap diameter (180°) besarnya 1/2 × 180° = 90°." },
+        { q: "Jumlah dua sudut yang saling berhadapan pada segi empat tali busur selalu ....", opts: ["90°", "120°", "180°", "360°"], ans: 2, xp: 10, exp: "Sudut berhadapan segi empat tali busur saling berpelurus (berjumlah 180°)." },
+        { q: "Persamaan baku lingkaran yang berpusat di O(0, 0) dengan jari-jari r adalah ....", opts: ["x + y = r", "x² + y² = r", "x² + y² = r²", "(x − r)² + (y − r)² = 0"], ans: 2, xp: 10, exp: "Persamaan lingkaran pusat O(0,0) dan jari-jari r adalah x² + y² = r²." },
+        { q: "Jika nilai diskriminan D = 0 saat garis disubstitusikan ke lingkaran, maka kedudukan garis tersebut adalah ....", opts: ["Memotong di 2 titik", "Menyinggung lingkaran", "Di luar lingkaran", "Melalui titik pusat"], ans: 1, xp: 10, exp: "D = 0 berarti hanya ada satu akar kembar, sehingga garis menyinggung lingkaran di satu titik." },
+        { q: "Garis yang menghubungkan kedua titik singgung pada lingkaran yang ditarik dari satu titik di luar lingkaran disebut ....", opts: ["Garis Apotema", "Garis Polar (Kutub)", "Garis Tinggi", "Garis Sumbu"], ans: 1, xp: 10, exp: "Garis polar (garis kutub) memotong lingkaran tepat di dua titik singgung dari titik luar Q(x₁, y₁)." }
+      ],
+      calculation: [
+        { q: "Sudut pusat AOB = 130°. Besar sudut keliling ACB yang menghadap busur AB adalah ....", opts: ["55°", "65°", "130°", "260°"], ans: 1, xp: 15, exp: "Sudut keliling = 1/2 × 130° = 65°." },
+        { q: "Lingkaran berjari-jari 14 cm memiliki sudut pusat 90°. Luas juringnya adalah ....", opts: ["44 cm²", "77 cm²", "154 cm²", "308 cm²"], ans: 2, xp: 15, exp: "Luas juring = (90/360) × (22/7) × 14² = 1/4 × 616 = 154 cm²." },
+        { q: "Dua lingkaran berjari-jari 8 cm dan 3 cm dengan jarak pusat 13 cm. Panjang GSPL-nya adalah ....", opts: ["5 cm", "10 cm", "12 cm", "15 cm"], ans: 2, xp: 15, exp: "GSPL = √(13² − (8 − 3)²) = √(169 − 25) = √144 = 12 cm." },
+        { q: "Koordinat titik pusat lingkaran x² + y² − 6x + 4y − 12 = 0 adalah ....", opts: ["P(3, −2)", "P(−3, 2)", "P(6, −4)", "P(−6, 4)"], ans: 0, xp: 15, exp: "Pusat P(−(−6)/2, −4/2) = P(3, −2)." },
+        { q: "Persamaan garis singgung lingkaran x² + y² = 25 di titik (3, 4) adalah ....", opts: ["3x + 4y = 25", "4x + 3y = 25", "3x − 4y = 25", "x + y = 5"], ans: 0, xp: 15, exp: "Dengan aturan bagi adil x₁x + y₁y = r² diperoleh 3x + 4y = 25." }
+      ],
+      challenge: [
+        { q: "[CHALLENGE] Segi empat tali busur ABCD memiliki sisi berurutan 3, 4, 3, 4 cm dan diagonal AC = 5 cm. Menurut Teorema Ptolemeus, panjang BD adalah ....", opts: ["3 cm", "4 cm", "5 cm", "6 cm"], ans: 2, xp: 20, exp: "5 × BD = (3×3) + (4×4) = 25 → BD = 5 cm." },
+        { q: "[CHALLENGE] Jari-jari lingkaran dengan bentuk umum x² + y² + 4x − 10y + 13 = 0 adalah ....", opts: ["2", "4", "8", "16"], ans: 1, xp: 20, exp: "Pusat (−2, 5), maka r = √((−2)² + 5² − 13) = √(4 + 25 − 13) = √16 = 4." },
+        { q: "[CHALLENGE] Titik T(4, 3) terhadap lingkaran x² + y² = 20 berada pada posisi ....", opts: ["Di dalam lingkaran", "Pada lingkaran", "Di luar lingkaran", "Di titik pusat"], ans: 2, xp: 20, exp: "Kuasa titik K = 4² + 3² = 25 > 20, sehingga titik T berada di luar lingkaran." },
+        { q: "[CHALLENGE] Persamaan garis polar dari titik Q(7, 1) terhadap lingkaran x² + y² = 25 adalah ....", opts: ["7x + y = 25", "x + 7y = 25", "7x − y = 25", "7x + y = 5"], ans: 0, xp: 20, exp: "Rumus garis polar x₁x + y₁y = r² menghasilkan 7x + 1y = 25." }
+      ],
+      mystery: [
+        { title: "KAPSUL WAKTU PTOLOMEUS", text: "Kamu menemukan catatan geometri kuno! Dapatkan bonus +20 XP dan +20 Koin!", action: "xp_20" },
+        { title: "VEKTOR GRADIEN KILAT", text: "Garis singgung membawamu melesat maju 2 langkah di papan!", action: "forward_2" },
+        { title: "DISTORSI KOORDINAT", text: "Pergeseran sumbu Kartesius membuatmu mundur 1 langkah pada papan.", action: "back_1" },
+        { title: "DUEL GARIS POLAR", text: "Selesaikan soal bonus: Jari-jari lingkaran x² + y² = 49 adalah ....", action: "bonus_quiz", q: "Jari-jari lingkaran dengan persamaan x² + y² = 49 adalah ....", opts: ["5", "7", "14", "49"], ans: 1, xp: 20 }
+      ]
+    };
+
+    const ACHIEVEMENTS_META = [
+      { id: "circle_explorer", name: "Circle Explorer", desc: "Menyelesaikan Bab 1: Unsur, Sudut Pusat & Keliling", icon: "fa-compass", color: "from-sky-500 to-blue-700" },
+      { id: "chord_tangent_pro", name: "Chord & Tangent Pro", desc: "Menyelesaikan Bab 2: Tali Busur, Ptolemeus & GSPL/GSPD", icon: "fa-shapes", color: "from-emerald-500 to-green-800" },
+      { id: "sector_architect", name: "Sector Architect", desc: "Menyelesaikan Bab 3: Busur, Juring & Luas Daerah Arsir", icon: "fa-chart-pie", color: "from-purple-500 to-indigo-800" },
+      { id: "equation_master", name: "Equation Master", desc: "Menyelesaikan Bab 4: Persamaan & Bentuk Umum Lingkaran", icon: "fa-square-root-variable", color: "from-amber-500 to-yellow-700" },
+      { id: "position_navigator", name: "Position Navigator", desc: "Menyelesaikan Bab 5: Kedudukan Titik & Garis", icon: "fa-crosshairs", color: "from-rose-500 to-red-800" },
+      { id: "tangent_polar_lord", name: "Tangent & Polar Lord", desc: "Menyelesaikan Bab 6: PGSL Titik, Gradien & Garis Polar", icon: "fa-vector-square", color: "from-teal-500 to-cyan-800" },
+      { id: "math_champion", name: "Math Champion", desc: "Menyelesaikan seluruh Evaluasi Akhir (PG & Esai)", icon: "fa-crown", color: "from-yellow-400 via-amber-500 to-red-600" }
+    ];
+
+    /* -------------------------------------------------------------------------
+       6. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+       ------------------------------------------------------------------------- */
+    const STORAGE_KEY = "lingkaran_adventure_state_v2";
+
+    const DEFAULT_STATE = {
+      currentPage: "welcome",
+      activeChapter: 1,
+      exampleFilter: 0,
+      player: {
+        name: "",
+        kelas: "",
+        school: "",
+        mode: 1,
+      },
+      playersBoard: [
+        { id: 1, name: "Pemain 1", pos: 0, coins: 50, xp: 0, color: "#eab308", finished: false }
+      ],
+      currentTurn: 0,
+      xp: 0,
+      coins: 50,
+      challengesCompleted: 0,
+      completedChapters: [],
+      boardLogs: [
+        "Selamat datang di kota misterius LINGKARAN! Tekan ROLL DICE untuk memulai langkahmu."
+      ],
+      evalMcqAnswers: {},
+      evalEssayAnswers: {},
+      reflection: {
+        submitted: false,
+        q1: 5,
+        q2: "Unsur-Unsur Lingkaran",
+        q3: "Garis Singgung Persekutuan & Lilitan",
+        q4: 5,
+        q5: "Senang & Seru Sekali!",
+        q6: ""
+      },
+      finishedGame: false,
+      completionDate: ""
+    };
+
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return { ...DEFAULT_STATE, ...parsed };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+      updateHUD();
+    }
+
+    function getLevelInfo(xp) {
+      if (xp >= 450) return { level: 5, title: "Master of Circles", nextXp: 450, progress: 100 };
+      if (xp >= 300) return { level: 4, title: "Expert", nextXp: 450, progress: Math.round(((xp - 300) / 150) * 100) };
+      if (xp >= 180) return { level: 3, title: "Advanced", nextXp: 300, progress: Math.round(((xp - 180) / 120) * 100) };
+      if (xp >= 80) return { level: 2, title: "Explorer", nextXp: 180, progress: Math.round(((xp - 80) / 100) * 100) };
+      return { level: 1, title: "Beginner", nextXp: 80, progress: Math.round((xp / 80) * 100) };
+    }
+
+    function getOverallProgress() {
+      const chapPct = (appState.completedChapters.length / 6) * 45;
+      const mcqCount = Object.values(appState.evalMcqAnswers).filter(a => a.submitted).length;
+      const essayCount = Object.values(appState.evalEssayAnswers).filter(a => a.submitted).length;
+      const evalPct = ((mcqCount + essayCount) / 14) * 40;
+      const refPct = appState.reflection.submitted ? 15 : 0;
+      return Math.min(100, Math.round(chapPct + evalPct + refPct));
+    }
+
+    function calculateEvalScore() {
+      let mcqScore = 0;
+      Object.values(appState.evalMcqAnswers).forEach(a => {
+        if (a.submitted && a.isCorrect) mcqScore += 5;
+      });
+      let essayScore = 0;
+      Object.values(appState.evalEssayAnswers).forEach(a => {
+        if (a.submitted) essayScore += (a.score || 0);
+      });
+      const total = Math.round((mcqScore + essayScore) * 10) / 10;
+      let predicate = "Perlu Belajar Kembali";
+      if (total >= 90) predicate = "Sangat Baik";
+      else if (total >= 80) predicate = "Baik";
+      else if (total >= 70) predicate = "Cukup";
+      else if (total >= 60) predicate = "Perlu Berlatih";
+      return { mcqScore, essayScore, total, predicate };
+    }
+
+    function addReward(xpGain = 0, coinGain = 0, reason = "") {
+      appState.xp += xpGain;
+      appState.coins = Math.max(0, appState.coins + coinGain);
+      if (xpGain > 0 || coinGain !== 0) {
+        showFloatingToast(
+          `${xpGain > 0 ? `+${xpGain} XP ` : ""}${coinGain > 0 ? `+${coinGain} Koin` : coinGain < 0 ? `${coinGain} Koin` : ""}`,
+          reason
+        );
+      }
+      saveState();
+    }
+
+    function showFloatingToast(title, subtitle = "") {
+      const container = document.getElementById("floating-notifications");
+      if (!container) return;
+      const el = document.createElement("div");
+      el.className = "xp-toast grunge-card-gold px-4 py-2.5 text-right shadow-2xl";
+      el.innerHTML = `
+        <div class="font-comic text-xl text-gold tracking-wide">${title}</div>
+        ${subtitle ? `<div class="text-xs text-slate-200 font-medium">${subtitle}</div>` : ""}
+      `;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 1900);
+    }
+
+    function updateHUD() {
+      const hud = document.getElementById("global-hud");
+      if (!hud) return;
+      if (appState.currentPage === "welcome" || appState.currentPage === "identity") {
+        hud.classList.add("hidden");
+      } else {
+        hud.classList.remove("hidden");
+      }
+      const lvl = getLevelInfo(appState.xp);
+      const nameEl = document.getElementById("hud-player-name");
+      const lvlEl = document.getElementById("hud-level");
+      const xpEl = document.getElementById("hud-xp");
+      const coinEl = document.getElementById("hud-coins");
+      if (nameEl) nameEl.textContent = appState.player.name || "Petualang";
+      if (lvlEl) lvlEl.textContent = `Lv.${lvl.level} ${lvl.title}`;
+      if (xpEl) xpEl.textContent = `${appState.xp} XP`;
+      if (coinEl) coinEl.textContent = appState.coins;
+    }
+
+    function navigateTo(page, param = null) {
+      if (page === "study" && param) {
+        appState.activeChapter = param;
+      }
+      appState.currentPage = page;
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* -------------------------------------------------------------------------
+       7. ORIGINAL MASCOT SVG & ACCURATE MATHEMATICAL DIAGRAMS SVG
+       ------------------------------------------------------------------------- */
+    function getMascotSVG(sizeClass = "w-44 h-44") {
+      return `
+        <svg viewBox="0 0 220 220" class="${sizeClass} animate-mascot drop-shadow-[0_10px_14px_rgba(0,0,0,0.85)]" aria-label="Maskot Zed The Pi-Punk">
+          <defs>
+            <linearGradient id="capGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#991b1b"/>
+              <stop offset="100%" stop-color="#450a0a"/>
+            </linearGradient>
+            <linearGradient id="jacketGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1b4332"/>
+              <stop offset="100%" stop-color="#0d1f17"/>
+            </linearGradient>
+          </defs>
+          <circle cx="110" cy="112" r="92" fill="#132a1c" stroke="#eab308" stroke-width="5" stroke-dasharray="14 6"/>
+          <circle cx="110" cy="112" r="80" fill="none" stroke="#0ea5e9" stroke-width="2.5" opacity="0.7"/>
+          <text x="34" y="88" font-family="Bangers" font-size="34" fill="#eab308" opacity="0.35" transform="rotate(-14 34 88)">π</text>
+          <text x="166" y="82" font-family="Bangers" font-size="30" fill="#38bdf8" opacity="0.35" transform="rotate(15 166 82)">360°</text>
+
+          <polygon points="56,92 42,64 72,72 68,46 95,62 110,36 125,62 152,46 148,72 178,64 164,92" fill="#0ea5e9" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
+
+          <path d="M62,74 Q110,38 158,74 L165,86 Q110,74 55,86 Z" fill="url(#capGrad)" stroke="#000" stroke-width="4"/>
+          <path d="M55,86 Q110,76 175,92 Q130,98 55,86 Z" fill="#111827" stroke="#000" stroke-width="3.5"/>
+          <circle cx="110" cy="64" r="10" fill="#eab308" stroke="#000" stroke-width="2.5"/>
+          <text x="110" y="68" text-anchor="middle" font-family="Bangers" font-size="12" fill="#000">π</text>
+
+          <path d="M68,88 L152,88 L145,142 Q110,164 75,142 Z" fill="#e2e8f0" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="148,92 142,140 124,150 132,92" fill="#cbd5e1"/>
+
+          <circle cx="90" cy="108" r="17" fill="#0d0e11" stroke="#eab308" stroke-width="4"/>
+          <circle cx="86" cy="104" r="4" fill="#38bdf8"/>
+          <polygon points="116,93 148,96 132,124" fill="#581c87" stroke="#eab308" stroke-width="4" stroke-linejoin="round"/>
+          <line x1="107" y1="106" x2="118" y2="106" stroke="#eab308" stroke-width="4"/>
+
+          <path d="M88,134 Q112,144 134,129" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="116,136 123,134 120,141" fill="#fff" stroke="#000" stroke-width="1.5"/>
+
+          <path d="M54,195 Q64,154 110,154 Q156,154 166,195 Z" fill="url(#jacketGrad)" stroke="#000" stroke-width="4"/>
+          <polygon points="92,155 110,178 128,155" fill="#7f1d1d" stroke="#000" stroke-width="3"/>
+          <circle cx="110" cy="184" r="9" fill="#eab308" stroke="#000" stroke-width="2.5"/>
+          <circle cx="110" cy="184" r="3" fill="#000"/>
+        </svg>
+      `;
+    }
+
+    function getChapterDiagramSVG(chapterId) {
+      switch (chapterId) {
+        case 1:
+          return `
+            <svg viewBox="0 0 360 250" class="w-full max-w-md mx-auto bg-void/90 rounded-xl border-2 border-gold/50 p-2">
+              <circle cx="180" cy="130" r="88" fill="#132a1c" stroke="#eab308" stroke-width="3"/>
+              <line x1="180" y1="130" x2="112" y2="186" stroke="#eab308" stroke-width="2.5"/>
+              <line x1="180" y1="130" x2="248" y2="186" stroke="#eab308" stroke-width="2.5"/>
+              <line x1="180" y1="42" x2="112" y2="186" stroke="#38bdf8" stroke-width="2.5"/>
+              <line x1="180" y1="42" x2="248" y2="186" stroke="#38bdf8" stroke-width="2.5"/>
+              <line x1="112" y1="186" x2="248" y2="186" stroke="#f43f5e" stroke-width="2.5"/>
+              <line x1="180" y1="130" x2="180" y2="186" stroke="#a855f7" stroke-width="2" stroke-dasharray="4 3"/>
+              <circle cx="180" cy="130" r="4" fill="#eab308"/>
+              <circle cx="180" cy="42" r="4" fill="#38bdf8"/>
+              <text x="176" y="34" fill="#38bdf8" font-size="11" font-weight="bold">C (α)</text>
+              <text x="172" y="122" fill="#eab308" font-size="11" font-weight="bold">O (2α)</text>
+              <text x="184" y="164" fill="#d8b4fe" font-size="10">Apotema</text>
+              <text x="155" y="199" fill="#fda4af" font-size="10">Tali Busur AB</text>
+              <text x="14" y="22" fill="#f8fafc" font-size="11" font-weight="bold">Sudut Pusat ∠AOB = 2 × Sudut Keliling ∠ACB</text>
+            </svg>
+          `;
+        case 2:
+          return `
+            <svg viewBox="0 0 360 250" class="w-full max-w-md mx-auto bg-void/90 rounded-xl border-2 border-gold/50 p-2">
+              <circle cx="105" cy="135" r="56" fill="#132a1c" stroke="#eab308" stroke-width="3"/>
+              <circle cx="265" cy="135" r="30" fill="#132a1c" stroke="#38bdf8" stroke-width="3"/>
+              <line x1="105" y1="135" x2="265" y2="135" stroke="#f8fafc" stroke-width="2" stroke-dasharray="4 3"/>
+              <line x1="105" y1="135" x2="105" y2="79" stroke="#eab308" stroke-width="2"/>
+              <line x1="265" y1="135" x2="265" y2="105" stroke="#38bdf8" stroke-width="2"/>
+              <line x1="105" y1="79" x2="265" y2="105" stroke="#f43f5e" stroke-width="3"/>
+              <line x1="137" y1="90" x2="246" y2="158" stroke="#10b981" stroke-width="2.5" stroke-dasharray="5 3"/>
+              <circle cx="105" cy="135" r="3.5" fill="#eab308"/>
+              <circle cx="265" cy="135" r="3.5" fill="#38bdf8"/>
+              <text x="88" y="112" fill="#eab308" font-size="11" font-weight="bold">R</text>
+              <text x="271" y="124" fill="#38bdf8" font-size="11" font-weight="bold">r</text>
+              <text x="180" y="148" fill="#fff" font-size="11" font-weight="bold">d</text>
+              <text x="165" y="82" fill="#fda4af" font-size="11" font-weight="bold">GSPL</text>
+              <text x="188" y="120" fill="#34d399" font-size="10" font-weight="bold">GSPD</text>
+              <text x="12" y="22" fill="#eab308" font-size="10.5" font-weight="bold">GSPL: √(d²−(R−r)²) | GSPD: √(d²−(R+r)²)</text>
+            </svg>
+          `;
+        case 3:
+          return `
+            <svg viewBox="0 0 360 250" class="w-full max-w-md mx-auto bg-void/90 rounded-xl border-2 border-gold/50 p-2">
+              <rect x="95" y="45" width="170" height="170" fill="rgba(234,179,8,0.28)" stroke="#eab308" stroke-width="2.5"/>
+              <circle cx="180" cy="130" r="85" fill="#132a1c" stroke="#38bdf8" stroke-width="3"/>
+              <path d="M 180 130 L 253.6 87.5 A 85 85 0 0 1 253.6 172.5 Z" fill="rgba(236,72,153,0.38)" stroke="#f472b6" stroke-width="2"/>
+              <circle cx="180" cy="130" r="3.5" fill="#fff"/>
+              <text x="186" y="134" fill="#fff" font-size="11" font-weight="bold">O</text>
+              <text x="215" y="133" fill="#fbcfe8" font-size="10" font-weight="bold">Juring</text>
+              <text x="102" y="62" fill="#fde047" font-size="10" font-weight="bold">Arsir</text>
+              <text x="12" y="24" fill="#f8fafc" font-size="10.5" font-weight="bold">Busur, Juring & Luas Daerah Arsir (L_persegi − L_lingkaran)</text>
+            </svg>
+          `;
+        case 4:
+          return `
+            <svg viewBox="0 0 360 250" class="w-full max-w-md mx-auto bg-void/90 rounded-xl border-2 border-gold/50 p-2">
+              <line x1="30" y1="165" x2="330" y2="165" stroke="#64748b" stroke-width="1.8"/>
+              <line x1="115" y1="25" x2="115" y2="230" stroke="#64748b" stroke-width="1.8"/>
+              <circle cx="205" cy="105" r="62" fill="rgba(14,165,233,0.18)" stroke="#38bdf8" stroke-width="3"/>
+              <line x1="205" y1="165" x2="205" y2="105" stroke="#eab308" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="115" y1="105" x2="205" y2="105" stroke="#eab308" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="205" y1="105" x2="258" y2="73" stroke="#f43f5e" stroke-width="2.5"/>
+              <circle cx="205" cy="105" r="4" fill="#eab308"/>
+              <text x="195" y="96" fill="#eab308" font-size="11" font-weight="bold">P(a, b)</text>
+              <text x="201" y="178" fill="#eab308" font-size="11">a</text>
+              <text x="102" y="109" fill="#eab308" font-size="11">b</text>
+              <text x="228" y="84" fill="#fda4af" font-size="11" font-weight="bold">r</text>
+              <text x="102" y="178" fill="#94a3b8" font-size="10">O(0,0)</text>
+              <text x="14" y="20" fill="#f8fafc" font-size="11" font-weight="bold">(x − a)² + (y − b)² = r²</text>
+            </svg>
+          `;
+        case 5:
+          return `
+            <svg viewBox="0 0 360 250" class="w-full max-w-md mx-auto bg-void/90 rounded-xl border-2 border-gold/50 p-2">
+              <circle cx="165" cy="135" r="72" fill="#132a1c" stroke="#eab308" stroke-width="3"/>
+              <line x1="75" y1="75" x2="265" y2="185" stroke="#38bdf8" stroke-width="2.5"/>
+              <line x1="185" y1="45" x2="295" y2="155" stroke="#10b981" stroke-width="2.5"/>
+              <line x1="250" y1="35" x2="335" y2="120" stroke="#f43f5e" stroke-width="2" stroke-dasharray="5 3"/>
+              <circle cx="145" cy="128" r="4" fill="#fde047"/>
+              <circle cx="237" cy="135" r="4" fill="#38bdf8"/>
+              <circle cx="282" cy="145" r="4" fill="#f43f5e"/>
+              <text x="115" y="145" fill="#fde047" font-size="10" font-weight="bold">K &lt; r² (Dalam)</text>
+              <text x="242" y="132" fill="#38bdf8" font-size="10" font-weight="bold">K = r² (Pada)</text>
+              <text x="286" y="142" fill="#fda4af" font-size="10" font-weight="bold">K &gt; r² (Luar)</text>
+              <text x="72" y="68" fill="#38bdf8" font-size="10" font-weight="bold">D &gt; 0</text>
+              <text x="180" y="39" fill="#34d399" font-size="10" font-weight="bold">D = 0</text>
+              <text x="255" y="30" fill="#fda4af" font-size="10" font-weight="bold">D &lt; 0</text>
+            </svg>
+          `;
+        case 6:
+        default:
+          return `
+            <svg viewBox="0 0 360 250" class="w-full max-w-md mx-auto bg-void/90 rounded-xl border-2 border-gold/50 p-2">
+              <circle cx="135" cy="130" r="70" fill="#132a1c" stroke="#eab308" stroke-width="3"/>
+              <circle cx="295" cy="130" r="4.5" fill="#f43f5e"/>
+              <circle cx="166" cy="67" r="4" fill="#38bdf8"/>
+              <circle cx="166" cy="193" r="4" fill="#38bdf8"/>
+              <line x1="295" y1="130" x2="115" y2="42" stroke="#38bdf8" stroke-width="2.5"/>
+              <line x1="295" y1="130" x2="115" y2="218" stroke="#38bdf8" stroke-width="2.5"/>
+              <line x1="166" y1="45" x2="166" y2="215" stroke="#ec4899" stroke-width="2.5" stroke-dasharray="5 3"/>
+              <text x="301" y="126" fill="#fda4af" font-size="11" font-weight="bold">Q(x₁, y₁)</text>
+              <text x="152" y="57" fill="#38bdf8" font-size="10" font-weight="bold">S₁</text>
+              <text x="152" y="210" fill="#38bdf8" font-size="10" font-weight="bold">S₂</text>
+              <text x="172" y="134" fill="#f472b6" font-size="10.5" font-weight="bold">Garis Polar</text>
+              <text x="12" y="22" fill="#eab308" font-size="10.5" font-weight="bold">Garis Polar: x₁x + y₁y = r² → PGSL S₁ & S₂</text>
+            </svg>
+          `;
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       8. INTERACTIVE WINDING MONOPOLY BOARD SVG GENERATOR (30 TILES)
+       ------------------------------------------------------------------------- */
+    const TILE_COORDS = [
+      { x: 95,  y: 535 }, { x: 185, y: 545 }, { x: 275, y: 540 }, { x: 365, y: 525 }, { x: 455, y: 535 },
+      { x: 545, y: 545 }, { x: 635, y: 535 }, { x: 725, y: 515 }, { x: 800, y: 465 }, { x: 815, y: 385 },
+      { x: 795, y: 305 }, { x: 815, y: 225 }, { x: 800, y: 145 }, { x: 725, y: 90  }, { x: 635, y: 75  },
+      { x: 545, y: 85  }, { x: 455, y: 75  }, { x: 365, y: 85  }, { x: 275, y: 75  }, { x: 185, y: 90  },
+      { x: 105, y: 140 }, { x: 90,  y: 220 }, { x: 110, y: 300 }, { x: 95,  y: 385 }, { x: 185, y: 425 },
+      { x: 280, y: 435 }, { x: 620, y: 435 }, { x: 705, y: 375 }, { x: 685, y: 245 }, { x: 450, y: 310 }
+    ];
+
+    function renderBoardSVG() {
+      let pathD = `M ${TILE_COORDS[0].x} ${TILE_COORDS[0].y}`;
+      for (let i = 1; i < TILE_COORDS.length; i++) {
+        pathD += ` L ${TILE_COORDS[i].x} ${TILE_COORDS[i].y}`;
+      }
+
+      const tilesMarkup = BOARD_TILES.map((tile, idx) => {
+        const pt = TILE_COORDS[idx];
+        const isStartOrFinish = tile.type === "start" || tile.type === "finish";
+        const w = isStartOrFinish ? 86 : 68;
+        const h = isStartOrFinish ? 54 : 44;
+
+        return `
+          <g class="board-tile-group" onclick="inspectTile(${idx})" transform="translate(${pt.x}, ${pt.y})">
+            <rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="10"
+              fill="${tile.color}" stroke="#000000" stroke-width="3.5" />
+            <rect x="${-w/2 + 3}" y="${-h/2 + 3}" width="${w - 6}" height="${h - 6}" rx="7"
+              fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" />
+            <text x="0" y="${-h/2 + 15}" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="10.5" font-weight="800" fill="#ffffff" letter-spacing="0.4">
+              #${tile.id} ${tile.short}
+            </text>
+            <text x="0" y="${h/2 - 7}" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8.5" font-weight="700" fill="#fef08a">
+              ${tile.name.length > 13 ? tile.name.slice(0, 12) + "…" : tile.name}
+            </text>
+          </g>
+        `;
+      }).join("");
+
+      const pawnsMarkup = appState.playersBoard.map((p, pIdx) => {
+        const coord = TILE_COORDS[p.pos] || TILE_COORDS[0];
+        const offsetX = (pIdx % 2 === 0 ? -14 : 14);
+        const offsetY = (pIdx < 2 ? -18 : 14);
+        return `
+          <g transform="translate(${coord.x + offsetX}, ${coord.y + offsetY})" style="transition: transform 0.35s ease;">
+            <circle cx="0" cy="0" r="14" fill="${p.color}" stroke="#000000" stroke-width="3.5"/>
+            <circle cx="0" cy="0" r="8" fill="#0d0e11"/>
+            <text x="0" y="4" text-anchor="middle" font-family="Bangers" font-size="12" fill="#ffffff">P${p.id}</text>
+          </g>
+        `;
+      }).join("");
+
+      return `
+        <div class="w-full overflow-x-auto rounded-2xl border-4 border-yellow-400 shadow-2xl bg-[#112922]">
+          <svg viewBox="0 0 900 610" class="w-full min-w-[680px] h-auto block select-none">
+            <defs>
+              <radialGradient id="jungleCenter" cx="50%" cy="50%" r="60%">
+                <stop offset="0%" stop-color="#15803d"/>
+                <stop offset="45%" stop-color="#1e1b4b"/>
+                <stop offset="82%" stop-color="#3b0764"/>
+                <stop offset="100%" stop-color="#111827"/>
+              </radialGradient>
+              <linearGradient id="rainbowBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#facc15"/>
+                <stop offset="33%" stop-color="#ec4899"/>
+                <stop offset="66%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#10b981"/>
+              </linearGradient>
+              <pattern id="gridDots" width="24" height="24" patternUnits="userSpaceOnUse">
+                <circle cx="4" cy="4" r="1.4" fill="rgba(250,204,21,0.22)"/>
+              </pattern>
+            </defs>
+
+            <rect width="900" height="610" fill="url(#jungleCenter)"/>
+            <rect width="900" height="610" fill="url(#gridDots)"/>
+
+            <circle cx="170" cy="180" r="130" fill="#10b981" opacity="0.16"/>
+            <circle cx="720" cy="175" r="135" fill="#ec4899" opacity="0.16"/>
+            <circle cx="710" cy="465" r="140" fill="#0ea5e9" opacity="0.18"/>
+            <circle cx="195" cy="470" r="135" fill="#f59e0b" opacity="0.15"/>
+
+            <rect x="10" y="10" width="880" height="590" rx="18" fill="none" stroke="url(#rainbowBorder)" stroke-width="6"/>
+            <rect x="18" y="18" width="864" height="574" rx="14" fill="none" stroke="#facc15" stroke-width="2.5" stroke-dasharray="12 6"/>
+
+            <circle cx="34" cy="34" r="16" fill="#ec4899" stroke="#facc15" stroke-width="3"/>
+            <circle cx="866" cy="34" r="16" fill="#0ea5e9" stroke="#facc15" stroke-width="3"/>
+            <circle cx="34" cy="576" r="16" fill="#10b981" stroke="#facc15" stroke-width="3"/>
+            <circle cx="866" cy="576" r="16" fill="#a855f7" stroke="#facc15" stroke-width="3"/>
+
+            <g opacity="0.82">
+              <polygon points="240,175 220,218 260,218" fill="#10b981" stroke="#000" stroke-width="2"/>
+              <polygon points="268,162 246,214 290,214" fill="#f59e0b" stroke="#000" stroke-width="2"/>
+              <polygon points="215,185 198,220 232,220" fill="#ec4899" stroke="#000" stroke-width="2"/>
+              <path d="M 600 185 A 28 28 0 0 1 656 185 Z" fill="#a855f7" stroke="#facc15" stroke-width="2.5"/>
+              <rect x="596" y="185" width="64" height="22" fill="#0284c7" stroke="#000" stroke-width="2"/>
+              <rect x="330" y="340" width="34" height="55" fill="#e11d48" stroke="#000" stroke-width="2"/>
+              <polygon points="326,340 347,310 368,340" fill="#facc15" stroke="#000" stroke-width="2"/>
+              <circle cx="347" cy="358" r="8" fill="#38bdf8" stroke="#000" stroke-width="1.5"/>
+            </g>
+
+            <g transform="translate(450, 240)">
+              <circle cx="0" cy="0" r="80" fill="#0f172a" stroke="url(#rainbowBorder)" stroke-width="6"/>
+              <circle cx="0" cy="0" r="67" fill="#1e1b4b" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="8 4"/>
+              <text x="0" y="-12" text-anchor="middle" font-family="'Bangers', cursive" font-size="26" fill="#facc15" letter-spacing="1.5">LINGKARAN</text>
+              <text x="0" y="8" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="9.5" font-weight="700" fill="#38bdf8" letter-spacing="1.2">THE CIRCLE CORE</text>
+              <text x="0" y="26" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8.5" fill="#f8fafc">Capai Petak #30 untuk Gelar</text>
+              <text x="0" y="39" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="10.5" font-weight="800" fill="#f472b6" letter-spacing="0.5">MASTER OF CIRCLES</text>
+            </g>
+
+            <path d="${pathD}" fill="none" stroke="#000000" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="${pathD}" fill="none" stroke="#fde68a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="${pathD}" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="10 10"/>
+
+            ${tilesMarkup}
+            ${pawnsMarkup}
+          </svg>
+        </div>
+      `;
+    }
+
+    /* -------------------------------------------------------------------------
+       9. PAGE RENDERERS
+       ------------------------------------------------------------------------- */
+    function renderApp() {
+      const container = document.getElementById("app-container");
+      if (!container) return;
+
+      switch (appState.currentPage) {
+        case "welcome":
+          container.innerHTML = viewWelcome();
+          break;
+        case "identity":
+          container.innerHTML = viewIdentity();
+          break;
+        case "menu":
+          container.innerHTML = viewMainMenu();
+          break;
+        case "board":
+          container.innerHTML = viewMonopolyBoard();
+          break;
+        case "map":
+          container.innerHTML = viewMaterialMap();
+          break;
+        case "study":
+          container.innerHTML = viewStudyRoom();
+          break;
+        case "examples":
+          container.innerHTML = viewExamplesBank();
+          break;
+        case "evaluation":
+          container.innerHTML = viewEvaluation();
+          break;
+        case "reflection":
+          container.innerHTML = viewReflection();
+          break;
+        case "achievements":
+          container.innerHTML = viewAchievementsAndCertificate();
+          break;
+        default:
+          container.innerHTML = viewMainMenu();
+      }
+      updateHUD();
+    }
+
+    function viewWelcome() {
+      const hasSavedPlayer = Boolean(appState.player.name);
+      return `
+        <div class="min-h-[84vh] flex flex-col justify-center items-center py-6">
+          <div class="grunge-card-gold w-full max-w-5xl p-6 sm:p-10 relative overflow-hidden">
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
+              <span class="bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 text-yellow-200 border-2 border-black px-4 py-1 rounded-full text-xs sm:text-sm font-extrabold tracking-wider uppercase shadow">
+                <i class="fa-solid fa-dice-d20 mr-1.5 text-cyan-300"></i> Media Pembelajaran Interaktif • Matematika Wajib SMA
+              </span>
+              <button onclick="toggleAudio()" class="btn-comic bg-gradient-to-r from-cyan-400 to-sky-500 text-black px-3.5 py-1.5 rounded-lg text-xs flex items-center gap-1.5">
+                <i class="fa-solid ${SoundFX.enabled ? 'fa-volume-high' : 'fa-volume-xmark'}"></i>
+                <span>${SoundFX.enabled ? 'Suara Aktif' : 'Aktifkan Suara'}</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-7 text-center lg:text-left">
+                <div class="inline-block bg-gradient-to-r from-yellow-400 via-amber-400 to-orange-400 text-black font-black text-xs px-3.5 py-1 rounded border-2 border-black mb-3 transform -rotate-1 shadow">
+                  EDISI PETUALANGAN KOTA MISTERIUS
+                </div>
+                <h1 class="comic-title text-6xl sm:text-7xl md:text-8xl text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-amber-400 to-pink-400 leading-none mb-2" style="text-shadow:none;">
+                  LINGKARAN
+                </h1>
+                <h2 class="font-display text-xl sm:text-3xl font-extrabold text-cyan-300 tracking-widest uppercase mb-5">
+                  THE MATHEMATICAL ADVENTURE
+                </h2>
+                <p class="text-slate-100 text-sm sm:text-base leading-relaxed mb-7 max-w-xl mx-auto lg:mx-0">
+                  Jelajahi jalur papan misterius penuh warna bersama <span class="text-yellow-300 font-bold">Zed & The Pi-Punks</span>! Lempar dadu, taklukkan tantangan geometri lingkaran SMA, kumpulkan XP & lencana, dan raih gelar legendaris <span class="text-pink-300 font-extrabold">MASTER OF CIRCLES</span>.
+                </p>
+
+                <div class="flex flex-wrap justify-center lg:justify-start gap-4">
+                  <button onclick="startAdventureClick()" class="btn-comic bg-gradient-to-r from-yellow-400 to-amber-500 text-black text-base sm:text-lg px-7 py-3.5 rounded-xl flex items-center gap-2.5">
+                    <i class="fa-solid fa-play"></i>
+                    <span>${hasSavedPlayer ? 'LANJUTKAN PETUALANGAN' : 'MULAI PETUALANGAN'}</span>
+                  </button>
+                  <button onclick="openHelpModal()" class="btn-comic bg-gradient-to-r from-fuchsia-600 to-purple-700 text-white text-base sm:text-lg px-6 py-3.5 rounded-xl flex items-center gap-2.5">
+                    <i class="fa-solid fa-scroll text-yellow-300"></i>
+                    <span>PETUNJUK PERMAINAN</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                <div class="relative flex flex-col items-center">
+                  ${getMascotSVG("w-52 h-52 sm:w-60 sm:h-60")}
+                  <div class="grunge-card px-4 py-3 -mt-4 border-2 border-cyan-400 text-center max-w-xs">
+                    <div class="flex items-center justify-center gap-2 text-yellow-300 font-comic text-lg tracking-wider">
+                      <i class="fa-solid fa-map-location-dot text-pink-400"></i>
+                      <span>30 PETAK PETUALANGAN</span>
+                    </div>
+                    <p class="text-xs text-cyan-100 mt-0.5">6 Bab Lengkap • Kuis Interaktif • Evaluasi Otomatis • Sertifikat Digital</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function startAdventureClick() {
+      SoundFX.playTone(523.25, 'triangle', 0.15, 0.15);
+      if (appState.player.name) {
+        navigateTo("menu");
+      } else {
+        navigateTo("identity");
+      }
+    }
+
+    function viewIdentity() {
+      return `
+        <div class="min-h-[80vh] flex items-center justify-center py-4">
+          <div class="grunge-card-gold w-full max-w-xl p-6 sm:p-8">
+            <div class="flex items-center gap-3 mb-5 border-b-2 border-white/10 pb-4">
+              <div class="w-12 h-12 rounded-xl bg-gold text-black border-2 border-black flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-id-card-clip"></i>
+              </div>
+              <div>
+                <h2 class="comic-title text-3xl sm:text-4xl text-gold">IDENTITAS PETUALANG</h2>
+                <p class="text-xs sm:text-sm text-slate-300">Data ini akan dicetak otomatis pada Sertifikat Kelulusan Digitalmu.</p>
+              </div>
+            </div>
+
+            <form onsubmit="submitPlayerIdentity(event)" class="space-y-4">
+              <div>
+                <label class="block text-sm font-bold text-gold mb-1.5">Nama Lengkap Peserta Didik <span class="text-rose-400">*</span></label>
+                <input type="text" id="input-player-name" required value="${escapeHtml(appState.player.name)}"
+                  placeholder="Contoh: Arka Pratama Wijaya"
+                  class="w-full px-4 py-3 rounded-xl bg-void border-2 border-slate-600 focus:border-gold text-white font-semibold outline-none" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-bold text-gold mb-1.5">Kelas <span class="text-rose-400">*</span></label>
+                  <input type="text" id="input-player-kelas" required value="${escapeHtml(appState.player.kelas)}"
+                    placeholder="Contoh: XI MIPA 2"
+                    class="w-full px-4 py-3 rounded-xl bg-void border-2 border-slate-600 focus:border-gold text-white font-semibold outline-none" />
+                </div>
+                <div>
+                  <label class="block text-sm font-bold text-slate-300 mb-1.5">Asal Sekolah (Opsional)</label>
+                  <input type="text" id="input-player-school" value="${escapeHtml(appState.player.school)}"
+                    placeholder="Contoh: SMA Negeri 1 Nusantara"
+                    class="w-full px-4 py-3 rounded-xl bg-void border-2 border-slate-600 focus:border-gold text-white font-semibold outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-bold text-electricBright mb-1.5">Mode Pemain Papan Monopoli</label>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  ${[1, 2, 3, 4].map(num => `
+                    <label class="cursor-pointer">
+                      <input type="radio" name="playerMode" value="${num}" ${appState.player.mode === num ? 'checked' : ''} class="peer hidden" />
+                      <div class="peer-checked:bg-gold peer-checked:text-black bg-void text-slate-200 border-2 border-black rounded-xl py-2.5 px-3 text-center font-bold text-xs sm:text-sm transition">
+                        <i class="fa-solid ${num === 1 ? 'fa-user' : 'fa-users'} mr-1"></i>
+                        ${num === 1 ? '1 Pemain (Solo)' : num + ' Pemain'}
+                      </div>
+                    </label>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="pt-3 flex flex-wrap gap-3">
+                <button type="button" onclick="navigateTo('welcome')" class="btn-comic bg-slate-700 text-white px-5 py-3 rounded-xl text-sm">
+                  <i class="fa-solid fa-arrow-left mr-1.5"></i> Kembali
+                </button>
+                <button type="submit" class="btn-comic bg-gold text-black flex-1 py-3 px-6 rounded-xl text-base font-extrabold flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-dice"></i>
+                  <span>MULAI BERMAIN</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitPlayerIdentity(e) {
+      e.preventDefault();
+      const name = document.getElementById("input-player-name").value.trim();
+      const kelas = document.getElementById("input-player-kelas").value.trim();
+      const school = document.getElementById("input-player-school").value.trim();
+      const modeRadio = document.querySelector('input[name="playerMode"]:checked');
+      const mode = modeRadio ? parseInt(modeRadio.value, 10) : 1;
+
+      if (!name || !kelas) return;
+
+      appState.player = { name, kelas, school, mode };
+      const colors = ["#eab308", "#38bdf8", "#f43f5e", "#a855f7"];
+      appState.playersBoard = [];
+      for (let i = 0; i < mode; i++) {
+        appState.playersBoard.push({
+          id: i + 1,
+          name: i === 0 ? name : `Petualang ${i + 1}`,
+          pos: 0,
+          coins: 50,
+          xp: 0,
+          color: colors[i],
+          finished: false
+        });
+      }
+      appState.currentTurn = 0;
+      SoundFX.correct();
+      saveState();
+      navigateTo("menu");
+    }
+
+    function viewMainMenu() {
+      const lvl = getLevelInfo(appState.xp);
+      const progressPct = getOverallProgress();
+      const unlockedBadges = getUnlockedBadges().length;
+
+      const menuCards = [
+        { page: "board", title: "1. Papan Permainan", sub: "Monopoli Petualangan 30 Petak", icon: "fa-dice", bg: "from-amber-600 to-yellow-700", badge: "GAME UTAMA" },
+        { page: "map", title: "2. Peta Materi", sub: "Alur 6 Bab Kota Lingkaran", icon: "fa-map", bg: "from-emerald-700 to-green-900", badge: `${appState.completedChapters.length}/6 BAB` },
+        { page: "study", title: "3. Ruang Belajar", sub: "Materi Lengkap, Rumus & Diagram", icon: "fa-book-skull", bg: "from-sky-700 to-blue-900", badge: "TEORI & VISUAL" },
+        { page: "examples", title: "4. Kumpulan Contoh Soal", sub: "Pembahasan Langkah demi Langkah", icon: "fa-list-check", bg: "from-purple-700 to-indigo-900", badge: "14 CONTOH" },
+        { page: "evaluation", title: "5. Latihan Soal", sub: "Evaluasi 10 PG + 4 Esai Otomatis", icon: "fa-pen-ruler", bg: "from-rose-700 to-red-900", badge: "NILAI AKHIR" },
+        { page: "achievements", title: "6. Achievement", sub: "7 Lencana & Sertifikat Kelulusan", icon: "fa-award", bg: "from-yellow-600 to-amber-800", badge: `${unlockedBadges}/7 BADGE` },
+        { page: "reflection", title: "7. Refleksi", sub: "What Have You Learned?", icon: "fa-comments", bg: "from-teal-700 to-cyan-900", badge: appState.reflection.submitted ? "SELESAI" : "WAJIB" },
+        { action: "help", title: "8. Petunjuk Permainan", sub: "Aturan Dadu, Kartu & Sistem Skor", icon: "fa-circle-info", bg: "from-slate-700 to-slate-900", badge: "PANDUAN" }
+      ];
+
+      return `
+        <div class="space-y-6">
+          <div class="grunge-card-gold p-5 sm:p-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+              <div class="flex items-center gap-4">
+                <div class="hidden sm:block shrink-0">
+                  ${getMascotSVG("w-24 h-24")}
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="bg-gold text-black font-black text-xs px-2.5 py-0.5 rounded border border-black">
+                      LEVEL ${lvl.level}: ${lvl.title.toUpperCase()}
+                    </span>
+                    <span class="text-xs text-slate-300 font-semibold">${escapeHtml(appState.player.kelas)} ${appState.player.school ? '• ' + escapeHtml(appState.player.school) : ''}</span>
+                  </div>
+                  <h2 class="comic-title text-3xl sm:text-4xl text-white mt-1">
+                    HALO, <span class="text-gold">${escapeHtml(appState.player.name || "PETUALANG")}!</span>
+                  </h2>
+                  <p class="text-xs sm:text-sm text-slate-300">Pilih destinasi petualanganmu di bawah ini untuk menguasai seluruh misteri Lingkaran.</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0">
+                <div class="bg-void/90 border-2 border-black rounded-xl p-3 text-center">
+                  <div class="text-xs text-slate-400 font-bold">TOTAL XP</div>
+                  <div class="font-comic text-2xl text-electricBright">${appState.xp}</div>
+                </div>
+                <div class="bg-void/90 border-2 border-black rounded-xl p-3 text-center">
+                  <div class="text-xs text-slate-400 font-bold">KOIN</div>
+                  <div class="font-comic text-2xl text-gold">${appState.coins}</div>
+                </div>
+                <div class="bg-void/90 border-2 border-black rounded-xl p-3 text-center">
+                  <div class="text-xs text-slate-400 font-bold">TANTANGAN</div>
+                  <div class="font-comic text-2xl text-emerald-400">${appState.challengesCompleted}</div>
+                </div>
+                <div class="bg-void/90 border-2 border-black rounded-xl p-3 text-center">
+                  <div class="text-xs text-slate-400 font-bold">PROGRESS</div>
+                  <div class="font-comic text-2xl text-rose-400">${progressPct}%</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5">
+              <div class="flex justify-between text-xs font-bold mb-1.5">
+                <span class="text-slate-300">Progress Ketuntasan Belajar & Evaluasi</span>
+                <span class="text-gold">${progressPct}% Menuju Gelar Master of Circles</span>
+              </div>
+              <div class="w-full h-4 bg-void rounded-full border-2 border-black overflow-hidden p-0.5">
+                <div class="h-full bg-gradient-to-r from-emerald-500 via-electric to-gold rounded-full transition-all duration-500" style="width: ${progressPct}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${menuCards.map(c => `
+              <button onclick="${c.action === 'help' ? 'openHelpModal()' : `navigateTo('${c.page}')`}"
+                class="btn-comic bg-gradient-to-br ${c.bg} text-left p-5 rounded-2xl flex flex-col justify-between min-h-[145px] group">
+                <div class="flex justify-between items-start w-full">
+                  <div class="w-11 h-11 rounded-xl bg-black/40 border-2 border-black flex items-center justify-center text-xl text-gold group-hover:scale-110 transition">
+                    <i class="fa-solid ${c.icon}"></i>
+                  </div>
+                  <span class="bg-black/60 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full border border-white/20">
+                    ${c.badge}
+                  </span>
+                </div>
+                <div class="mt-4">
+                  <h3 class="font-display font-extrabold text-lg text-white leading-tight">${c.title}</h3>
+                  <p class="text-xs text-slate-200/90 mt-1">${c.sub}</p>
+                </div>
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="flex flex-wrap justify-between items-center gap-3 pt-2">
+            <button onclick="navigateTo('identity')" class="btn-comic bg-slate-800 text-slate-200 px-4 py-2 rounded-xl text-xs flex items-center gap-2">
+              <i class="fa-solid fa-user-pen text-electricBright"></i>
+              <span>Ubah Identitas / Jumlah Pemain</span>
+            </button>
+            <button onclick="confirmResetGame()" class="btn-comic bg-maroon text-white px-4 py-2 rounded-xl text-xs flex items-center gap-2">
+              <i class="fa-solid fa-rotate-left"></i>
+              <span>RESET GAME</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    let isRollingDice = false;
+
+    function viewMonopolyBoard() {
+      const activePlayer = appState.playersBoard[appState.currentTurn] || appState.playersBoard[0];
+      const currentTile = BOARD_TILES[activePlayer.pos] || BOARD_TILES[0];
+
+      return `
+        <div class="space-y-5">
+          <div class="grunge-card-gold p-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl border-2 border-black flex items-center justify-center font-comic text-xl text-black" style="background:${activePlayer.color}">
+                P${activePlayer.id}
+              </div>
+              <div>
+                <div class="text-xs text-gold font-bold uppercase tracking-wider">Giliran Pemain Aktif</div>
+                <h2 class="font-display font-extrabold text-lg sm:text-xl text-white">
+                  ${escapeHtml(activePlayer.name)} <span class="text-xs font-normal text-slate-300">(Petak #${currentTile.id}: ${currentTile.name})</span>
+                </h2>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div id="dice-display" class="w-14 h-14 bg-parchment text-black border-4 border-black rounded-2xl flex items-center justify-center shadow-lg">
+                <i id="dice-icon" class="fa-solid fa-dice-six text-3xl text-maroonBright"></i>
+              </div>
+              <button id="btn-roll-dice" onclick="rollMonopolyDice()" class="btn-comic bg-gold text-black px-6 py-3.5 rounded-xl font-comic text-2xl tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-dice"></i>
+                <span>ROLL DICE</span>
+              </button>
+            </div>
+          </div>
+
+          ${renderBoardSVG()}
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-5 grunge-card p-4">
+              <h3 class="font-comic text-2xl text-gold mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-ranking-star"></i>
+                <span>STATUS PETUALANG (${appState.playersBoard.length} PEMAIN)</span>
+              </h3>
+              <div class="space-y-2.5">
+                ${appState.playersBoard.map((p, idx) => {
+                  const t = BOARD_TILES[p.pos] || BOARD_TILES[0];
+                  const isTurn = idx === appState.currentTurn;
+                  return `
+                    <div class="p-3 rounded-xl border-2 ${isTurn ? 'border-gold bg-forest/70' : 'border-black bg-void/80'} flex items-center justify-between">
+                      <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-full border-2 border-black flex items-center justify-center font-bold text-xs text-black" style="background:${p.color}">P${p.id}</span>
+                        <div>
+                          <div class="font-bold text-sm text-white">${escapeHtml(p.name)} ${isTurn ? '<span class="text-[10px] bg-gold text-black px-1.5 py-0.5 rounded ml-1">GILIRAN</span>' : ''}</div>
+                          <div class="text-xs text-slate-400">Posisi: Petak #${t.id} (${t.name})</div>
+                        </div>
+                      </div>
+                      <div class="text-right text-xs font-bold">
+                        <div class="text-gold"><i class="fa-solid fa-coins mr-1"></i>${p.coins}</div>
+                        <div class="text-electricBright"><i class="fa-solid fa-bolt mr-1"></i>${p.xp} XP</div>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+              <p class="text-[11px] text-slate-400 mt-3"><i class="fa-solid fa-hand-pointer text-gold mr-1"></i>Tips: Klik petak mana saja pada papan untuk melihat info lokasi.</p>
+            </div>
+
+            <div class="lg:col-span-7 grunge-card p-4">
+              <div class="flex justify-between items-center mb-3">
+                <h3 class="font-comic text-2xl text-electricBright flex items-center gap-2">
+                  <i class="fa-solid fa-scroll"></i>
+                  <span>RIWAYAT AKTIVITAS PETUALANGAN</span>
+                </h3>
+                <button onclick="triggerTileEvent(appState.playersBoard[appState.currentTurn].pos)" class="btn-comic bg-mysticBright text-white px-3 py-1 rounded-lg text-xs">
+                  Buka Petak Saat Ini
+                </button>
+              </div>
+              <div class="bg-void/90 border-2 border-black rounded-xl p-3 h-48 overflow-y-auto space-y-2 text-xs">
+                ${appState.boardLogs.slice().reverse().map(log => `
+                  <div class="border-b border-white/10 pb-1.5 text-slate-200 flex items-start gap-2">
+                    <i class="fa-solid fa-caret-right text-gold mt-0.5"></i>
+                    <span>${log}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addBoardLog(msg) {
+      appState.boardLogs.push(msg);
+      if (appState.boardLogs.length > 40) appState.boardLogs.shift();
+    }
+
+    function inspectTile(tileIdx) {
+      const tile = BOARD_TILES[tileIdx];
+      if (!tile) return;
+      SoundFX.playTone(440, 'sine', 0.1, 0.1);
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl border-2 border-black flex items-center justify-center text-white text-xl" style="background:${tile.color}">
+              <i class="fa-solid ${tile.icon}"></i>
+            </div>
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-gold">Petak #${tile.id} • ${tile.short}</span>
+              <h3 class="comic-title text-3xl text-white">${tile.name}</h3>
+            </div>
+          </div>
+          <p class="text-sm text-slate-200 bg-void/80 p-4 rounded-xl border border-white/15">${tile.desc}</p>
+          <div class="flex justify-end gap-2">
+            ${tile.chapter ? `
+              <button onclick="closeModal(); navigateTo('study', ${tile.chapter})" class="btn-comic bg-electric text-black px-4 py-2 rounded-xl text-xs font-bold">
+                Buka Materi Bab ${tile.chapter}
+              </button>
+            ` : ''}
+            <button onclick="closeModal()" class="btn-comic bg-gold text-black px-4 py-2 rounded-xl text-xs font-bold">Tutup</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function rollMonopolyDice() {
+      if (isRollingDice) return;
+      isRollingDice = true;
+
+      const diceDisplay = document.getElementById("dice-display");
+      const diceIcon = document.getElementById("dice-icon");
+      const rollBtn = document.getElementById("btn-roll-dice");
+      if (rollBtn) rollBtn.disabled = true;
+      if (diceDisplay) diceDisplay.classList.add("dice-rolling");
+
+      SoundFX.diceRoll();
+
+      const diceIcons = ["fa-dice-one", "fa-dice-two", "fa-dice-three", "fa-dice-four", "fa-dice-five", "fa-dice-six"];
+      let animTicks = 0;
+      const animInterval = setInterval(() => {
+        const randFace = Math.floor(Math.random() * 6);
+        if (diceIcon) diceIcon.className = `fa-solid ${diceIcons[randFace]} text-3xl text-maroonBright`;
+        animTicks++;
+        if (animTicks >= 8) {
+          clearInterval(animInterval);
+          const finalRoll = Math.floor(Math.random() * 6) + 1;
+          if (diceIcon) diceIcon.className = `fa-solid ${diceIcons[finalRoll - 1]} text-3xl text-maroonBright`;
+          if (diceDisplay) diceDisplay.classList.remove("dice-rolling");
+          movePlayerStepByStep(finalRoll);
+        }
+      }, 65);
+    }
+
+    function movePlayerStepByStep(steps) {
+      const playerObj = appState.playersBoard[appState.currentTurn];
+      addBoardLog(`🎲 <b>${escapeHtml(playerObj.name)}</b> melempar dadu dan mendapat angka <b>${steps}</b>!`);
+
+      let remaining = steps;
+      const stepTimer = setInterval(() => {
+        if (remaining > 0) {
+          if (playerObj.pos < BOARD_TILES.length - 1) {
+            playerObj.pos += 1;
+            SoundFX.step();
+          }
+          remaining--;
+          renderApp();
+        } else {
+          clearInterval(stepTimer);
+          isRollingDice = false;
+          saveState();
+          triggerTileEvent(playerObj.pos);
+        }
+      }, 280);
+    }
+
+    function advanceTurn() {
+      if (appState.playersBoard.length > 1) {
+        appState.currentTurn = (appState.currentTurn + 1) % appState.playersBoard.length;
+      }
+      saveState();
+      renderApp();
+    }
+
+    function triggerTileEvent(tileIdx) {
+      const tile = BOARD_TILES[tileIdx];
+      const playerObj = appState.playersBoard[appState.currentTurn];
+      if (!tile) return;
+
+      addBoardLog(`📍 <b>${escapeHtml(playerObj.name)}</b> berhenti di <b>#${tile.id} ${tile.name}</b>.`);
+
+      if (tile.type === "finish") {
+        SoundFX.fanfare();
+        playerObj.finished = true;
+        playerObj.xp += 100;
+        playerObj.coins += 100;
+        appState.finishedGame = true;
+        appState.challengesCompleted += 1;
+        addReward(100, 100, "Menaklukkan Puncak Master of Circles!");
+        addBoardLog(`👑 <b>${escapeHtml(playerObj.name)}</b> mencapai FINISH dan meraih gelar <b>MASTER OF CIRCLES</b> (+100 XP)!`);
+
+        openModal(`
+          <div class="text-center space-y-4">
+            <div class="w-20 h-20 mx-auto rounded-full bg-gold text-black border-4 border-black flex items-center justify-center text-4xl shadow-xl">
+              <i class="fa-solid fa-crown"></i>
+            </div>
+            <span class="bg-maroon text-gold text-xs font-extrabold px-3 py-1 rounded-full border border-gold">MISI PAPAN SELESAI!</span>
+            <h3 class="comic-title text-4xl sm:text-5xl text-gold">MASTER OF CIRCLES!</h3>
+            <p class="text-sm text-slate-200">
+              Luar biasa, <b>${escapeHtml(playerObj.name)}</b>! Kamu berhasil menuntaskan jalur petualangan Lingkaran dan memperoleh bonus <b>+100 XP</b> & <b>+100 Koin</b>!
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+              <button onclick="closeModal(); navigateTo('evaluation')" class="btn-comic bg-electric text-black px-5 py-2.5 rounded-xl text-sm font-bold">
+                Lanjut ke Evaluasi Akhir
+              </button>
+              <button onclick="closeModal(); navigateTo('achievements')" class="btn-comic bg-gold text-black px-5 py-2.5 rounded-xl text-sm font-bold">
+                Lihat Sertifikat & Lencana
+              </button>
+            </div>
+          </div>
+        `);
+        return;
+      }
+
+      if (tile.type === "property") {
+        const chap = CHAPTERS_DATA.find(c => c.id === tile.chapter);
+        openModal(`
+          <div class="space-y-4">
+            <div class="flex items-center gap-2 text-electricBright text-xs font-extrabold uppercase">
+              <i class="fa-solid fa-book-open"></i>
+              <span>Property Materi • ${chap.code}</span>
+            </div>
+            <h3 class="comic-title text-3xl text-gold">${chap.title}</h3>
+            <p class="text-sm text-slate-200">${chap.summary}</p>
+            <div class="formula-box p-3 rounded-xl text-xs text-yellow-200 space-y-1">
+              <div class="font-bold text-gold uppercase">Intisari Rumus:</div>
+              ${chap.sections.filter(s => s.formulas).map(s => s.formulas.join(" • ")).join("<br>")}
+            </div>
+            <div class="flex flex-wrap justify-end gap-2 pt-2">
+              <button onclick="closeModal(); advanceTurn(); navigateTo('study', ${chap.id})" class="btn-comic bg-electric text-black px-4 py-2.5 rounded-xl text-xs font-bold">
+                Pelajari Bab ${chap.id} Lengkap
+              </button>
+              <button onclick="claimPropertyBonus(${chap.id})" class="btn-comic bg-gold text-black px-4 py-2.5 rounded-xl text-xs font-bold">
+                Klaim +10 XP & Lanjut Giliran
+              </button>
+            </div>
+          </div>
+        `);
+        return;
+      }
+
+      if (tile.type === "bonus") {
+        SoundFX.correct();
+        playerObj.xp += 15;
+        playerObj.coins += 25;
+        addReward(15, 25, tile.name);
+        addBoardLog(`💎 Bonus Point! <b>${escapeHtml(playerObj.name)}</b> mendapat +15 XP dan +25 Koin.`);
+        openModal(`
+          <div class="text-center space-y-4">
+            <i class="fa-solid fa-gem text-5xl text-gold"></i>
+            <h3 class="comic-title text-4xl text-gold">${tile.name}</h3>
+            <p class="text-sm text-slate-200">${tile.desc}</p>
+            <div class="bg-void/90 border border-gold rounded-xl py-2.5 px-4 inline-block font-bold text-gold">
+              +15 XP & +25 Koin!
+            </div>
+            <div>
+              <button onclick="closeModal(); advanceTurn()" class="btn-comic bg-gold text-black px-6 py-2.5 rounded-xl text-sm font-bold">
+                Mantap! Lanjutkan
+              </button>
+            </div>
+          </div>
+        `);
+        return;
+      }
+
+      if (tile.type === "mystery") {
+        const card = BOARD_CHALLENGES.mystery[Math.floor(Math.random() * BOARD_CHALLENGES.mystery.length)];
+        if (card.action === "bonus_quiz") {
+          renderBoardQuizModal("MYSTERY CARD: " + card.title, card.q, card.opts, card.ans, card.xp, "Jawaban tepat dari kartu misteri!", false);
+          return;
+        }
+        openModal(`
+          <div class="text-center space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-mysticBright text-white border-2 border-gold flex items-center justify-center text-3xl">
+              <i class="fa-solid fa-hat-wizard"></i>
+            </div>
+            <span class="text-xs font-extrabold text-purple-300 uppercase tracking-widest">MYSTERY CARD</span>
+            <h3 class="comic-title text-4xl text-gold">${card.title}</h3>
+            <p class="text-sm text-slate-200 bg-void/80 p-4 rounded-xl border border-purple-500/40">${card.text}</p>
+            <button onclick="applyMysteryAction('${card.action}')" class="btn-comic bg-gold text-black px-6 py-2.5 rounded-xl text-sm font-bold">
+              Terima Takdir Kartu
+            </button>
+          </div>
+        `);
+        return;
+      }
+
+      if (tile.type === "reflection") {
+        openModal(`
+          <div class="space-y-4">
+            <span class="text-xs font-extrabold text-sky-400 uppercase"><i class="fa-solid fa-lightbulb mr-1"></i> REFLECTION POINT</span>
+            <h3 class="comic-title text-3xl text-gold">${tile.name}</h3>
+            <p class="text-sm text-slate-200">Tuliskan satu hal penting yang kamu ingat tentang materi Lingkaran sejauh ini:</p>
+            <input type="text" id="board-quick-reflection" placeholder="Contoh: Sudut pusat selalu 2 kali sudut keliling..."
+              class="w-full px-4 py-3 rounded-xl bg-void border-2 border-sky-500 text-white text-sm outline-none" />
+            <div class="flex justify-end">
+              <button onclick="submitBoardReflection()" class="btn-comic bg-gold text-black px-5 py-2.5 rounded-xl text-sm font-bold">
+                Simpan & Klaim +15 XP
+              </button>
+            </div>
+          </div>
+        `);
+        return;
+      }
+
+      let pool = BOARD_CHALLENGES.knowledge;
+      let headerLabel = "KNOWLEDGE CARD";
+      let isPenalty = false;
+
+      if (tile.type === "calc" || tile.type === "minigame") {
+        pool = BOARD_CHALLENGES.calculation;
+        headerLabel = tile.type === "minigame" ? "MINI GAME KILAT" : "CALCULATION CARD";
+      } else if (tile.cardType === "Challenge Card") {
+        pool = BOARD_CHALLENGES.challenge;
+        headerLabel = "CHALLENGE CARD (+20 XP)";
+      } else if (tile.type === "penalty") {
+        pool = BOARD_CHALLENGES.knowledge;
+        headerLabel = "PENALTY CHALLENGE!";
+        isPenalty = true;
+      }
+
+      const item = pool[Math.floor(Math.random() * pool.length)];
+      renderBoardQuizModal(headerLabel, item.q, item.opts, item.ans, item.xp, item.exp, isPenalty);
+    }
+
+    function claimPropertyBonus(chapId) {
+      const playerObj = appState.playersBoard[appState.currentTurn];
+      playerObj.xp += 10;
+      addReward(10, 0, `Membaca Ringkasan Bab ${chapId}`);
+      closeModal();
+      advanceTurn();
+    }
+
+    function applyMysteryAction(action) {
+      const playerObj = appState.playersBoard[appState.currentTurn];
+      if (action === "xp_20") {
+        SoundFX.correct();
+        playerObj.xp += 20;
+        playerObj.coins += 20;
+        addReward(20, 20, "Kapsul Waktu Pi");
+        addBoardLog(`✨ <b>${escapeHtml(playerObj.name)}</b> mendapat +20 XP & +20 Koin dari Kartu Misteri.`);
+      } else if (action === "forward_2") {
+        SoundFX.step();
+        playerObj.pos = Math.min(BOARD_TILES.length - 1, playerObj.pos + 2);
+        addBoardLog(`🚀 <b>${escapeHtml(playerObj.name)}</b> melesat maju 2 langkah ke Petak #${playerObj.pos + 1}!`);
+      } else if (action === "back_1") {
+        SoundFX.wrong();
+        playerObj.pos = Math.max(0, playerObj.pos - 1);
+        addBoardLog(`🌀 <b>${escapeHtml(playerObj.name)}</b> mundur 1 langkah ke Petak #${playerObj.pos + 1}.`);
+      }
+      closeModal();
+      advanceTurn();
+    }
+
+    function submitBoardReflection() {
+      const val = (document.getElementById("board-quick-reflection")?.value || "").trim();
+      const playerObj = appState.playersBoard[appState.currentTurn];
+      SoundFX.correct();
+      playerObj.xp += 15;
+      addReward(15, 10, "Pos Refleksi Papan");
+      if (val) {
+        addBoardLog(`💡 Refleksi <b>${escapeHtml(playerObj.name)}</b>: "${escapeHtml(val)}" (+15 XP)`);
+      }
+      closeModal();
+      advanceTurn();
+    }
+
+    function renderBoardQuizModal(badgeTitle, question, options, correctIdx, xpReward, explanation, isPenalty) {
+      window._activeBoardQuiz = { correctIdx, xpReward, explanation, isPenalty };
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold border border-black ${isPenalty ? 'bg-maroonBright text-white' : 'bg-gold text-black'}">
+              ${badgeTitle}
+            </span>
+            <span class="text-xs font-bold text-electricBright">Hadiah: +${xpReward} XP</span>
+          </div>
+          ${isPenalty ? `<p class="text-xs text-rose-300 font-semibold">Jawab benar untuk lolos dari jebakan! Jika salah, pion mundur 2 langkah.</p>` : ''}
+          <h3 class="font-display font-bold text-base sm:text-lg text-white leading-snug bg-void/90 p-4 rounded-xl border border-white/15">
+            ${question}
+          </h3>
+          <div class="space-y-2" id="board-quiz-options">
+            ${options.map((opt, idx) => `
+              <button onclick="answerBoardQuiz(${idx})"
+                class="btn-comic w-full text-left bg-slate-800 hover:bg-slate-700 text-white px-4 py-3 rounded-xl text-sm flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg bg-black text-gold font-bold flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+                <span>${opt}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div id="board-quiz-feedback" class="hidden space-y-3"></div>
+        </div>
+      `);
+    }
+
+    function answerBoardQuiz(selectedIdx) {
+      const qData = window._activeBoardQuiz;
+      if (!qData) return;
+      const optContainer = document.getElementById("board-quiz-options");
+      const fbContainer = document.getElementById("board-quiz-feedback");
+      if (optContainer) {
+        Array.from(optContainer.querySelectorAll("button")).forEach((b, idx) => {
+          b.disabled = true;
+          if (idx === qData.correctIdx) {
+            b.classList.remove("bg-slate-800");
+            b.classList.add("bg-emerald-700", "border-gold");
+          } else if (idx === selectedIdx) {
+            b.classList.remove("bg-slate-800");
+            b.classList.add("bg-maroonBright");
+          }
+        });
+      }
+
+      const playerObj = appState.playersBoard[appState.currentTurn];
+      const isCorrect = selectedIdx === qData.correctIdx;
+
+      if (isCorrect) {
+        SoundFX.correct();
+        playerObj.xp += qData.xpReward;
+        playerObj.coins += 15;
+        appState.challengesCompleted += 1;
+        addReward(qData.xpReward, 15, "Tantangan Papan Berhasil!");
+        addBoardLog(`✅ <b>${escapeHtml(playerObj.name)}</b> berhasil menjawab tantangan (+${qData.xpReward} XP)!`);
+      } else {
+        SoundFX.wrong();
+        if (qData.isPenalty) {
+          playerObj.pos = Math.max(0, playerObj.pos - 2);
+          addBoardLog(`❌ <b>${escapeHtml(playerObj.name)}</b> gagal lolos Penalty dan mundur 2 langkah!`);
+        } else {
+          addBoardLog(`❌ <b>${escapeHtml(playerObj.name)}</b> belum tepat menjawab tantangan (+0 XP).`);
+        }
+      }
+
+      if (fbContainer) {
+        fbContainer.classList.remove("hidden");
+        fbContainer.innerHTML = `
+          <div class="p-4 rounded-xl border-2 ${isCorrect ? 'bg-emerald-950/90 border-emerald-400' : 'bg-rose-950/90 border-rose-400'}">
+            <div class="font-comic text-2xl ${isCorrect ? 'text-emerald-300' : 'text-rose-300'}">
+              ${isCorrect ? 'BENAR! KERJA BAGUS! ★' : 'BELUM TEPAT, COBA PELAJARI LAGI!'}
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200 mt-1"><b>Pembahasan:</b> ${qData.explanation}</p>
+          </div>
+          <div class="text-right">
+            <button onclick="closeModal(); advanceTurn()" class="btn-comic bg-gold text-black px-5 py-2.5 rounded-xl text-sm font-bold">
+              Lanjutkan Permainan <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function viewMaterialMap() {
+      return `
+        <div class="space-y-6">
+          <div class="grunge-card-gold p-5 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-extrabold text-electricBright uppercase tracking-widest">EKSPLORASI KURIKULUM SMA KELAS XI</span>
+              <h2 class="comic-title text-4xl text-gold">PETA MATERI LINGKARAN</h2>
+              <p class="text-xs sm:text-sm text-slate-300">Selesaikan ke-6 distrik materi untuk membuka seluruh lencana petualangan dan bonus +50 XP per bab!</p>
+            </div>
+            <div class="bg-void border-2 border-gold px-4 py-2.5 rounded-xl text-center">
+              <div class="text-xs text-slate-400 font-bold">BAB SELESAI</div>
+              <div class="font-comic text-3xl text-gold">${appState.completedChapters.length} / 6</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${CHAPTERS_DATA.map(ch => {
+              const isDone = appState.completedChapters.includes(ch.id);
+              return `
+                <div class="grunge-card p-5 flex flex-col justify-between ${isDone ? 'border-emerald-400' : ''}">
+                  <div>
+                    <div class="flex justify-between items-center mb-3">
+                      <span class="bg-maroon text-gold font-extrabold text-xs px-3 py-1 rounded-full border border-black">${ch.code}</span>
+                      ${isDone
+                        ? `<span class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-full"><i class="fa-solid fa-circle-check mr-1"></i>Selesai (+50 XP)</span>`
+                        : `<span class="bg-slate-800 text-slate-300 text-xs font-semibold px-2.5 py-1 rounded-full"><i class="fa-solid fa-lock-open mr-1"></i>Tersedia</span>`
+                      }
+                    </div>
+                    <div class="text-xs text-electricBright font-bold mb-1"><i class="fa-solid fa-location-dot mr-1"></i>${ch.location}</div>
+                    <h3 class="font-display font-extrabold text-xl text-white mb-2">${ch.title}</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4">${ch.summary}</p>
+                  </div>
+                  <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+                    <span class="text-[11px] text-gold font-bold"><i class="fa-solid fa-award mr-1"></i>Badge: ${ch.badgeName}</span>
+                    <button onclick="navigateTo('study', ${ch.id})" class="btn-comic bg-gold text-black px-4 py-2 rounded-xl text-xs font-bold">
+                      Buka Bab <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function viewStudyRoom() {
+      const ch = CHAPTERS_DATA.find(c => c.id === appState.activeChapter) || CHAPTERS_DATA[0];
+      const isDone = appState.completedChapters.includes(ch.id);
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-wrap gap-2">
+            ${CHAPTERS_DATA.map(item => {
+              const active = item.id === ch.id;
+              const done = appState.completedChapters.includes(item.id);
+              return `
+                <button onclick="navigateTo('study', ${item.id})"
+                  class="btn-comic px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 ${active ? 'bg-gold text-black' : 'bg-slate-800 text-white'}">
+                  <span>${item.code}</span>
+                  ${done ? '<i class="fa-solid fa-circle-check text-emerald-500"></i>' : ''}
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="grunge-card-gold p-5 sm:p-8 space-y-6">
+            <div class="flex flex-wrap justify-between items-start gap-4 border-b-2 border-white/10 pb-4">
+              <div>
+                <span class="text-xs font-extrabold text-electricBright uppercase tracking-wider">${ch.code} • ${ch.location}</span>
+                <h2 class="comic-title text-3xl sm:text-5xl text-gold mt-1">${ch.title}</h2>
+              </div>
+              <button onclick="markChapterComplete(${ch.id})" ${isDone ? 'disabled' : ''}
+                class="btn-comic ${isDone ? 'bg-emerald-700 text-white' : 'bg-gold text-black'} px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2">
+                <i class="fa-solid ${isDone ? 'fa-circle-check' : 'fa-star'}"></i>
+                <span>${isDone ? 'Bab Sudah Selesai (+50 XP)' : 'Tandai Bab Selesai (+50 XP)'}</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div class="lg:col-span-7 space-y-4">
+                ${ch.sections.map(sec => `
+                  <div class="bg-void/85 border-2 border-black p-4 rounded-xl space-y-2">
+                    <h3 class="font-display font-extrabold text-base sm:text-lg text-gold">${sec.heading}</h3>
+                    <p class="text-xs sm:text-sm text-slate-200 whitespace-pre-line leading-relaxed">${sec.text}</p>
+                    ${sec.formulas ? `
+                      <div class="formula-box p-3 rounded-lg mt-2 space-y-1">
+                        <div class="text-[10px] uppercase font-extrabold text-gold tracking-wider">Rumus Penting</div>
+                        ${sec.formulas.map(f => `<div class="font-mono text-xs sm:text-sm font-bold text-white">${f}</div>`).join("")}
+                      </div>
+                    ` : ''}
+                  </div>
+                `).join("")}
+              </div>
+
+              <div class="lg:col-span-5 space-y-5">
+                <div class="grunge-card p-4">
+                  <div class="text-xs font-extrabold text-electricBright uppercase mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-compass-drafting"></i>
+                    <span>Diagram Geometris ${ch.code}</span>
+                  </div>
+                  ${getChapterDiagramSVG(ch.id)}
+                </div>
+
+                <div class="grunge-card p-4 space-y-3">
+                  <div class="font-comic text-2xl text-gold flex items-center gap-2">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    <span>CONTOH SOAL & PEMBAHASAN</span>
+                  </div>
+                  ${ch.examples.map((ex, idx) => `
+                    <div class="bg-void/90 border border-white/15 rounded-xl p-3.5 space-y-2">
+                      <div class="flex justify-between items-center">
+                        <span class="text-xs font-extrabold text-electricBright">Contoh ${idx + 1}: ${ex.title}</span>
+                        <span class="text-[10px] bg-maroon text-gold px-2 py-0.5 rounded font-bold">${ex.difficulty}</span>
+                      </div>
+                      <p class="text-xs text-slate-200"><b>Diketahui:</b> ${ex.known}<br><b>Ditanyakan:</b> ${ex.asked}</p>
+                      <div class="bg-forest/50 border-l-2 border-emerald-400 p-2.5 rounded text-xs text-slate-200 space-y-1">
+                        <div class="font-bold text-emerald-300">Pembahasan Langkah demi Langkah:</div>
+                        ${ex.steps.map(st => `<div>• ${st}</div>`).join("")}
+                        <div class="font-extrabold text-gold pt-1">Jawaban: ${ex.answer}</div>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t-2 border-white/10 flex flex-wrap justify-between items-center gap-3">
+              <button onclick="openQuickChapterQuiz(${ch.id})" class="btn-comic bg-mysticBright text-white px-5 py-3 rounded-xl text-sm font-bold flex items-center gap-2">
+                <i class="fa-solid fa-bolt"></i>
+                <span>Latihan Singkat ${ch.code}</span>
+              </button>
+
+              <div class="flex gap-2">
+                ${ch.id > 1 ? `<button onclick="navigateTo('study', ${ch.id - 1})" class="btn-comic bg-slate-700 text-white px-4 py-2.5 rounded-xl text-xs font-bold">← Bab Sebelumnya</button>` : ''}
+                ${ch.id < 6
+                  ? `<button onclick="navigateTo('study', ${ch.id + 1})" class="btn-comic bg-electric text-black px-4 py-2.5 rounded-xl text-xs font-bold">Bab Berikutnya →</button>`
+                  : `<button onclick="navigateTo('evaluation')" class="btn-comic bg-gold text-black px-4 py-2.5 rounded-xl text-xs font-bold">Mulai Evaluasi Akhir →</button>`
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function markChapterComplete(chapId) {
+      if (!appState.completedChapters.includes(chapId)) {
+        appState.completedChapters.push(chapId);
+        SoundFX.correct();
+        addReward(50, 20, `Menyelesaikan Bab ${chapId}! Lencana Terbuka!`);
+        renderApp();
+      }
+    }
+
+    function openQuickChapterQuiz(chapId) {
+      const ch = CHAPTERS_DATA.find(c => c.id === chapId);
+      if (!ch || !ch.quickQuiz) return;
+      const q = ch.quickQuiz;
+      window._quickChapQuiz = { chapId, correctIndex: q.correctIndex, explanation: q.explanation };
+
+      openModal(`
+        <div class="space-y-4">
+          <span class="bg-electric text-black text-xs font-extrabold px-3 py-1 rounded-full">LATIHAN SINGKAT • ${ch.code}</span>
+          <h3 class="font-display font-bold text-lg text-white bg-void p-4 rounded-xl border border-white/15">${q.question}</h3>
+          <div class="space-y-2" id="quick-chap-opts">
+            ${q.options.map((opt, idx) => `
+              <button onclick="submitQuickChapterQuiz(${idx})"
+                class="btn-comic w-full text-left bg-slate-800 hover:bg-slate-700 text-white px-4 py-3 rounded-xl text-sm flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg bg-black text-gold font-bold flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+                <span>${opt}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div id="quick-chap-fb" class="hidden space-y-3"></div>
+        </div>
+      `);
+    }
+
+    function submitQuickChapterQuiz(selectedIdx) {
+      const data = window._quickChapQuiz;
+      if (!data) return;
+      const opts = document.getElementById("quick-chap-opts");
+      const fb = document.getElementById("quick-chap-fb");
+      Array.from(opts.querySelectorAll("button")).forEach((b, i) => {
+        b.disabled = true;
+        if (i === data.correctIndex) b.classList.add("bg-emerald-700", "border-gold");
+        else if (i === selectedIdx) b.classList.add("bg-maroonBright");
+      });
+
+      const ok = selectedIdx === data.correctIndex;
+      if (ok) {
+        SoundFX.correct();
+        addReward(10, 10, `Latihan Singkat Bab ${data.chapId}`);
+      } else {
+        SoundFX.wrong();
+      }
+
+      fb.classList.remove("hidden");
+      fb.innerHTML = `
+        <div class="p-4 rounded-xl border-2 ${ok ? 'bg-emerald-950 border-emerald-400' : 'bg-rose-950 border-rose-400'}">
+          <div class="font-comic text-2xl ${ok ? 'text-emerald-300' : 'text-rose-300'}">
+            ${ok ? 'BENAR! KERJA BAGUS!' : 'BELUM TEPAT, COBA PELAJARI LAGI!'}
+          </div>
+          <p class="text-xs sm:text-sm text-slate-200 mt-1"><b>Pembahasan:</b> ${data.explanation}</p>
+        </div>
+        <div class="text-right">
+          <button onclick="closeModal()" class="btn-comic bg-gold text-black px-5 py-2 rounded-xl text-xs font-bold">Selesai</button>
+        </div>
+      `;
+    }
+
+    function viewExamplesBank() {
+      const allExamples = [];
+      CHAPTERS_DATA.forEach(ch => {
+        ch.examples.forEach((ex, i) => {
+          allExamples.push({ ...ex, chapterId: ch.id, chapterCode: ch.code, chapterTitle: ch.title, uid: `${ch.id}_${i}` });
+        });
+      });
+
+      const filtered = appState.exampleFilter === 0
+        ? allExamples
+        : allExamples.filter(e => e.chapterId === appState.exampleFilter);
+
+      return `
+        <div class="space-y-6">
+          <div class="grunge-card-gold p-5 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-extrabold text-electricBright uppercase">BANK PEMBAHASAN TERSTRUKTUR</span>
+              <h2 class="comic-title text-4xl text-gold">KUMPULAN CONTOH SOAL</h2>
+              <p class="text-xs sm:text-sm text-slate-300">Pelajari pola diketahui, ditanyakan, dan langkah penyelesaian matematis untuk setiap bab.</p>
+            </div>
+            <button onclick="navigateTo('study', appState.exampleFilter || 1)" class="btn-comic bg-electric text-black px-4 py-2.5 rounded-xl text-xs font-bold">
+              <i class="fa-solid fa-book-open mr-1.5"></i> Kembali ke Materi
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setExampleFilter(0)" class="btn-comic px-3.5 py-2 rounded-xl text-xs ${appState.exampleFilter === 0 ? 'bg-gold text-black' : 'bg-slate-800 text-white'}">
+              Semua Bab (${allExamples.length})
+            </button>
+            ${CHAPTERS_DATA.map(ch => `
+              <button onclick="setExampleFilter(${ch.id})" class="btn-comic px-3.5 py-2 rounded-xl text-xs ${appState.exampleFilter === ch.id ? 'bg-gold text-black' : 'bg-slate-800 text-white'}">
+                ${ch.code}
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${filtered.map((ex, idx) => `
+              <div id="example-card-${idx}" class="grunge-card p-5 flex flex-col justify-between space-y-4">
+                <div class="space-y-3">
+                  <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="bg-maroon text-gold text-xs font-extrabold px-2.5 py-1 rounded-full border border-black">
+                      ${ex.chapterCode} • ${ex.chapterTitle}
+                    </span>
+                    <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-void border border-gold/40 text-gold">
+                      Tingkat: ${ex.difficulty}
+                    </span>
+                  </div>
+                  <h3 class="font-display font-extrabold text-lg text-white">${idx + 1}. ${ex.title}</h3>
+                  <div class="bg-void/90 p-3.5 rounded-xl border border-white/10 text-xs sm:text-sm space-y-1.5">
+                    <div><span class="text-electricBright font-bold">Diketahui:</span> ${ex.known}</div>
+                    <div><span class="text-gold font-bold">Ditanyakan:</span> ${ex.asked}</div>
+                  </div>
+
+                  <div id="sol-box-${ex.uid}" class="hidden bg-forest/60 border-2 border-emerald-500/60 p-4 rounded-xl text-xs sm:text-sm space-y-1.5">
+                    <div class="font-extrabold text-emerald-300 uppercase text-xs">Penyelesaian Langkah demi Langkah:</div>
+                    ${ex.steps.map(s => `<div class="text-slate-100">• ${s}</div>`).join("")}
+                    <div class="pt-2 border-t border-white/15 font-extrabold text-gold">
+                      Jawaban Akhir: ${ex.answer}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2 pt-2">
+                  <button onclick="toggleExampleSolution('${ex.uid}')" class="btn-comic bg-gold text-black px-3.5 py-2 rounded-xl text-xs font-bold">
+                    <i class="fa-solid fa-eye mr-1"></i> Lihat Pembahasan
+                  </button>
+                  ${idx < filtered.length - 1 ? `
+                    <button onclick="scrollToNextExample(${idx + 1})" class="btn-comic bg-slate-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold">
+                      Soal Berikutnya ↓
+                    </button>
+                  ` : ''}
+                  <button onclick="navigateTo('study', ${ex.chapterId})" class="btn-comic bg-electric text-black px-3.5 py-2 rounded-xl text-xs font-bold ml-auto">
+                    Materi ${ex.chapterCode}
+                  </button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function setExampleFilter(chapId) {
+      appState.exampleFilter = chapId;
+      renderApp();
+    }
+
+    function toggleExampleSolution(uid) {
+      const box = document.getElementById(`sol-box-${uid}`);
+      if (box) {
+        box.classList.toggle("hidden");
+        SoundFX.playTone(580, 'sine', 0.08, 0.08);
+      }
+    }
+
+    function scrollToNextExample(nextIdx) {
+      const el = document.getElementById(`example-card-${nextIdx}`);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function viewEvaluation() {
+      const scoreData = calculateEvalScore();
+      const mcqDone = Object.values(appState.evalMcqAnswers).filter(a => a.submitted).length;
+      const essayDone = Object.values(appState.evalEssayAnswers).filter(a => a.submitted).length;
+      const allDone = mcqDone === 10 && essayDone === 4;
+
+      if (allDone && !appState.evalRewardClaimed) {
+        appState.evalRewardClaimed = true;
+        saveState();
+      }
+
+      return `
+        <div class="space-y-6">
+          <div class="grunge-card-gold p-5 sm:p-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-extrabold text-electricBright uppercase tracking-widest">EVALUASI KOMPETENSI AKHIR</span>
+                <h2 class="comic-title text-4xl text-gold">LATIHAN SOAL & EVALUASI</h2>
+                <p class="text-xs sm:text-sm text-slate-300">10 Pilihan Ganda (50 Poin) + 4 Uraian Singkat (50 Poin) = Total 100 Poin.</p>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <div class="bg-void border-2 border-black px-4 py-2.5 rounded-xl text-center">
+                  <div class="text-[11px] text-slate-400 font-bold">SKOR PG</div>
+                  <div class="font-comic text-2xl text-electricBright">${scoreData.mcqScore} / 50</div>
+                </div>
+                <div class="bg-void border-2 border-black px-4 py-2.5 rounded-xl text-center">
+                  <div class="text-[11px] text-slate-400 font-bold">SKOR ESAI</div>
+                  <div class="font-comic text-2xl text-purple-400">${scoreData.essayScore} / 50</div>
+                </div>
+                <div class="bg-maroon border-2 border-gold px-4 py-2.5 rounded-xl text-center">
+                  <div class="text-[11px] text-gold font-bold">NILAI AKHIR</div>
+                  <div class="font-comic text-2xl text-white">${scoreData.total} <span class="text-xs font-sans text-gold">(${scoreData.predicate})</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <h3 class="comic-title text-3xl text-gold flex items-center gap-2">
+              <span class="bg-gold text-black px-3 py-0.5 rounded-lg text-xl">BAGIAN 1</span>
+              <span>PILIHAN GANDA (${mcqDone}/10 Terjawab)</span>
+            </h3>
+
+            ${EVAL_MCQ.map((q, idx) => {
+              const saved = appState.evalMcqAnswers[q.id] || { selected: null, submitted: false, isCorrect: false };
+              return `
+                <div class="grunge-card p-5 space-y-4">
+                  <div class="flex justify-between items-center">
+                    <span class="text-xs font-extrabold text-electricBright">SOAL ${idx + 1} — ${q.topic}</span>
+                    <span class="text-xs font-bold text-slate-400">Bobot: 5 Poin</span>
+                  </div>
+                  <p class="font-display font-bold text-base text-white">${q.question}</p>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                    ${q.options.map((opt, oIdx) => {
+                      const isSelected = saved.selected === oIdx;
+                      let btnStyle = "bg-void border-slate-700 text-slate-200 hover:border-gold";
+                      if (saved.submitted) {
+                        if (oIdx === q.correct) btnStyle = "bg-emerald-800 border-emerald-400 text-white font-bold";
+                        else if (isSelected && !saved.isCorrect) btnStyle = "bg-maroonBright border-rose-400 text-white";
+                        else btnStyle = "bg-void/60 border-slate-800 text-slate-400";
+                      } else if (isSelected) {
+                        btnStyle = "bg-gold border-black text-black font-extrabold";
+                      }
+
+                      return `
+                        <button onclick="selectMcqOption(${q.id}, ${oIdx})" ${saved.submitted ? 'disabled' : ''}
+                          class="border-2 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm transition flex items-center gap-2 ${btnStyle}">
+                          <span class="font-black">${String.fromCharCode(65 + oIdx)}.</span>
+                          <span>${opt}</span>
+                        </button>
+                      `;
+                    }).join("")}
+                  </div>
+
+                  ${!saved.submitted ? `
+                    <div>
+                      <button onclick="submitMcqQuestion(${q.id})" class="btn-comic bg-gold text-black px-5 py-2 rounded-xl text-xs font-extrabold">
+                        KIRIM JAWABAN
+                      </button>
+                    </div>
+                  ` : `
+                    <div class="p-4 rounded-xl border-2 ${saved.isCorrect ? 'bg-emerald-950/90 border-emerald-400' : 'bg-rose-950/90 border-rose-400'} space-y-1.5">
+                      <div class="font-comic text-2xl ${saved.isCorrect ? 'text-emerald-300' : 'text-rose-300'}">
+                        ${saved.isCorrect ? '★ BENAR! KERJA BAGUS! (+5 Poin, +10 XP)' : 'BELUM TEPAT, COBA PELAJARI LAGI!'}
+                      </div>
+                      <div class="text-xs sm:text-sm text-white">
+                        <b>Jawaban Benar:</b> ${String.fromCharCode(65 + q.correct)}. ${q.options[q.correct]}
+                      </div>
+                      <div class="text-xs sm:text-sm text-slate-200">
+                        <b>Pembahasan:</b> ${q.explanation}
+                      </div>
+                    </div>
+                  `}
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="space-y-4 pt-4">
+            <h3 class="comic-title text-3xl text-electricBright flex items-center gap-2">
+              <span class="bg-electric text-black px-3 py-0.5 rounded-lg text-xl">BAGIAN 2</span>
+              <span>ESAI / URAIAN SINGKAT (${essayDone}/4 Terjawab)</span>
+            </h3>
+
+            ${EVAL_ESSAYS.map((eq, idx) => {
+              const saved = appState.evalEssayAnswers[eq.id] || { text: "", submitted: false, score: 0, feedback: "", showSol: false };
+              return `
+                <div class="grunge-card p-5 space-y-4">
+                  <div class="flex justify-between items-center">
+                    <span class="text-xs font-extrabold text-gold">ESAI ${idx + 1} — ${eq.topic}</span>
+                    <span class="text-xs font-bold text-slate-400">Bobot Maks: 12,5 Poin</span>
+                  </div>
+                  <p class="font-display font-bold text-sm sm:text-base text-white whitespace-pre-line">${eq.prompt}</p>
+
+                  <textarea id="essay-input-${eq.id}" rows="4" ${saved.submitted ? 'disabled' : ''}
+                    placeholder="${eq.placeholder}"
+                    class="w-full p-3.5 rounded-xl bg-void border-2 border-slate-600 focus:border-gold text-white text-xs sm:text-sm outline-none">${escapeHtml(saved.text)}</textarea>
+
+                  <div class="flex flex-wrap gap-2">
+                    ${!saved.submitted ? `
+                      <button onclick="submitEssayQuestion(${eq.id})" class="btn-comic bg-gold text-black px-5 py-2.5 rounded-xl text-xs font-extrabold">
+                        KIRIM JAWABAN
+                      </button>
+                    ` : ''}
+                    <button onclick="toggleEssaySolution(${eq.id})" class="btn-comic bg-slate-700 text-white px-4 py-2.5 rounded-xl text-xs font-bold">
+                      LIHAT PEMBAHASAN
+                    </button>
+                  </div>
+
+                  ${saved.submitted ? `
+                    <div class="p-4 rounded-xl border-2 ${saved.score >= 10 ? 'bg-emerald-950/90 border-emerald-400' : 'bg-amber-950/90 border-amber-400'} space-y-1.5">
+                      <div class="font-comic text-2xl text-gold">
+                        SKOR URAIAN: ${saved.score} / 12,5 POIN
+                      </div>
+                      <p class="text-xs sm:text-sm text-slate-200">${saved.feedback}</p>
+                    </div>
+                  ` : ''}
+
+                  <div id="essay-sol-${eq.id}" class="${saved.submitted || saved.showSol ? '' : 'hidden'} bg-forest/70 border-2 border-emerald-500/60 p-4 rounded-xl text-xs sm:text-sm space-y-1">
+                    <div class="font-extrabold text-emerald-300 uppercase text-xs">Kunci Jawaban & Pembahasan Lengkap:</div>
+                    <div class="text-white whitespace-pre-line">${eq.solution}</div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="grunge-card-gold p-6 text-center space-y-3">
+            <h3 class="comic-title text-3xl text-gold">SUDAH MENYELESAIKAN EVALUASI?</h3>
+            <p class="text-xs sm:text-sm text-slate-200 max-w-xl mx-auto">
+              Lanjutkan ke halaman <b>Refleksi Pembelajaran</b> untuk merekam pengalaman belajarmu dan membuka <b>Sertifikat Kelulusan Digital</b>!
+            </p>
+            <button onclick="navigateTo('reflection')" class="btn-comic bg-gold text-black px-7 py-3 rounded-xl text-sm sm:text-base font-extrabold">
+              LANJUT KE REFLEKSI PEMBELAJARAN <i class="fa-solid fa-arrow-right ml-1.5"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectMcqOption(qId, optIdx) {
+      if (!appState.evalMcqAnswers[qId]) {
+        appState.evalMcqAnswers[qId] = { selected: optIdx, submitted: false, isCorrect: false };
+      } else if (!appState.evalMcqAnswers[qId].submitted) {
+        appState.evalMcqAnswers[qId].selected = optIdx;
+      }
+      renderApp();
+    }
+
+    function submitMcqQuestion(qId) {
+      const current = appState.evalMcqAnswers[qId];
+      if (!current || current.selected === null || current.selected === undefined) {
+        showFloatingToast("Pilih Jawaban!", "Klik salah satu opsi A, B, C, D, atau E terlebih dahulu.");
+        return;
+      }
+      const qObj = EVAL_MCQ.find(q => q.id === qId);
+      const isCorrect = current.selected === qObj.correct;
+      appState.evalMcqAnswers[qId] = {
+        selected: current.selected,
+        submitted: true,
+        isCorrect
+      };
+
+      if (isCorrect) {
+        SoundFX.correct();
+        appState.challengesCompleted += 1;
+        addReward(10, 10, `Evaluasi PG #${qId} Benar!`);
+      } else {
+        SoundFX.wrong();
+        saveState();
+      }
+      renderApp();
+    }
+
+    function toggleEssaySolution(qId) {
+      const el = document.getElementById(`essay-sol-${qId}`);
+      if (el) el.classList.toggle("hidden");
+    }
+
+    function submitEssayQuestion(qId) {
+      const textarea = document.getElementById(`essay-input-${qId}`);
+      const rawText = (textarea ? textarea.value : "").trim();
+      if (rawText.length < 4) {
+        showFloatingToast("Jawaban Terlalu Singkat!", "Tuliskan langkah penyelesaian dan hasil akhirmu.");
+        return;
+      }
+
+      const eq = EVAL_ESSAYS.find(e => e.id === qId);
+      const normalized = rawText.toLowerCase().replace(/\./g, "").replace(/,/g, ".");
+
+      let matchedNumbers = 0;
+      eq.requiredNumbers.forEach(num => {
+        const regex = new RegExp(`(^|[^0-9])${num}([^0-9]|$)`);
+        if (regex.test(normalized)) matchedNumbers++;
+      });
+
+      let matchedSteps = 0;
+      eq.stepKeywords.forEach(kw => {
+        if (normalized.includes(kw.toLowerCase())) matchedSteps++;
+      });
+
+      const numRatio = matchedNumbers / eq.requiredNumbers.length;
+      const hasProcess = matchedSteps >= 2 || rawText.length >= 22;
+
+      let score = 0;
+      let feedback = "";
+
+      if (numRatio === 1 && hasProcess) {
+        score = 12.5;
+        feedback = "Sempurna! Tahapan penyelesaian dan seluruh hasil akhir perhitunganmu tepat.";
+        SoundFX.correct();
+        appState.challengesCompleted += 1;
+        addReward(15, 15, `Evaluasi Esai #${qId} Sempurna!`);
+      } else if (numRatio > 0) {
+        score = Math.round((numRatio * 9 + (hasProcess ? 2 : 0)) * 10) / 10;
+        score = Math.min(12.5, score);
+        feedback = "Bagus! Sebagian hasil perhitungan dan langkahmu sudah tepat. Periksa kembali detail kunci jawaban di bawah.";
+        SoundFX.correct();
+        addReward(10, 10, `Evaluasi Esai #${qId}`);
+      } else if (matchedSteps >= 2) {
+        score = 4.0;
+        feedback = "Langkah/rumus awal sudah mengarah benar, namun hasil akhir perhitungan belum tepat. Pelajari pembahasannya di bawah.";
+        SoundFX.wrong();
+      } else {
+        score = 0;
+        feedback = "Jawaban belum memuat tahapan rumus maupun hasil akhir yang sesuai. Silakan pelajari pembahasan lengkap di bawah.";
+        SoundFX.wrong();
+      }
+
+      appState.evalEssayAnswers[qId] = {
+        text: rawText,
+        submitted: true,
+        score,
+        feedback,
+        showSol: true
+      };
+      saveState();
+      renderApp();
+    }
+
+    function viewReflection() {
+      const r = appState.reflection;
+      const chapOptions = CHAPTERS_DATA.map(c => `${c.code}: ${c.title}`);
+
+      return `
+        <div class="max-w-3xl mx-auto space-y-6">
+          <div class="grunge-card-gold p-6 sm:p-8 space-y-6">
+            <div class="border-b-2 border-white/10 pb-4">
+              <span class="bg-electric text-black text-xs font-extrabold px-3 py-1 rounded-full">REFLEKSI PEMBELAJARAN</span>
+              <h2 class="comic-title text-4xl sm:text-5xl text-gold mt-2">WHAT HAVE YOU LEARNED?</h2>
+              <p class="text-xs sm:text-sm text-slate-300">
+                Jawablah pertanyaan refleksi berikut secara jujur untuk mengevaluasi pengalaman belajarmu selama menjelajahi dunia Lingkaran.
+              </p>
+            </div>
+
+            ${r.submitted ? `
+              <div class="bg-gradient-to-r from-emerald-900 via-forest to-amber-900/80 border-2 border-gold p-5 rounded-2xl text-center space-y-2 shadow-xl">
+                <div class="text-3xl">🎉🏆✨</div>
+                <h3 class="comic-title text-2xl sm:text-3xl text-gold">
+                  SELAMAT! KAMU TELAH MENYELESAIKAN PETUALANGAN MATEMATIKA LINGKARAN.
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-200">Refleksimu telah tersimpan. Sertifikat digital dan lencana pencapaianmu siap dilihat!</p>
+                <div class="pt-2">
+                  <button onclick="navigateTo('achievements')" class="btn-comic bg-gold text-black px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold">
+                    BUKA SERTIFIKAT & ACHIEVEMENT <i class="fa-solid fa-award ml-1.5"></i>
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+
+            <form onsubmit="submitReflectionForm(event)" class="space-y-5">
+              <div class="bg-void/85 p-4 rounded-xl border border-white/15 space-y-2">
+                <label class="block text-sm font-bold text-white">1. Apakah kamu sudah memahami unsur-unsur lingkaran? (Skala 1 = Belum Paham, 5 = Sangat Paham)</label>
+                <div class="flex gap-2 pt-1">
+                  ${[1, 2, 3, 4, 5].map(n => `
+                    <label class="flex-1 cursor-pointer">
+                      <input type="radio" name="ref_q1" value="${n}" ${Number(r.q1) === n ? 'checked' : ''} class="peer hidden" />
+                      <div class="peer-checked:bg-gold peer-checked:text-black bg-slate-800 text-white border-2 border-black rounded-xl py-2.5 text-center font-extrabold text-sm">
+                        ${n}
+                      </div>
+                    </label>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="bg-void/85 p-4 rounded-xl border border-white/15 space-y-2">
+                <label class="block text-sm font-bold text-white">2. Materi apa yang paling mudah kamu pahami?</label>
+                <select id="ref-q2" class="w-full p-3 rounded-xl bg-slate-900 border-2 border-slate-600 text-white text-sm outline-none">
+                  ${chapOptions.map(opt => `<option value="${opt}" ${r.q2 === opt ? 'selected' : ''}>${opt}</option>`).join("")}
+                </select>
+              </div>
+
+              <div class="bg-void/85 p-4 rounded-xl border border-white/15 space-y-2">
+                <label class="block text-sm font-bold text-white">3. Materi apa yang masih sulit kamu kuasai?</label>
+                <select id="ref-q3" class="w-full p-3 rounded-xl bg-slate-900 border-2 border-slate-600 text-white text-sm outline-none">
+                  <option value="Tidak ada, semua sudah dipahami" ${r.q3 === 'Tidak ada, semua sudah dipahami' ? 'selected' : ''}>Tidak ada, semua sudah dipahami</option>
+                  ${chapOptions.map(opt => `<option value="${opt}" ${r.q3 === opt ? 'selected' : ''}>${opt}</option>`).join("")}
+                </select>
+              </div>
+
+              <div class="bg-void/85 p-4 rounded-xl border border-white/15 space-y-2">
+                <label class="block text-sm font-bold text-white">4. Apakah permainan monopoli ini membantu kamu memahami materi lingkaran? (1 = Kurang, 5 = Sangat Membantu)</label>
+                <div class="flex gap-2 pt-1">
+                  ${[1, 2, 3, 4, 5].map(n => `
+                    <label class="flex-1 cursor-pointer">
+                      <input type="radio" name="ref_q4" value="${n}" ${Number(r.q4) === n ? 'checked' : ''} class="peer hidden" />
+                      <div class="peer-checked:bg-electric peer-checked:text-black bg-slate-800 text-white border-2 border-black rounded-xl py-2.5 text-center font-extrabold text-sm">
+                        ${n}
+                      </div>
+                    </label>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="bg-void/85 p-4 rounded-xl border border-white/15 space-y-2">
+                <label class="block text-sm font-bold text-white">5. Bagaimana perasaanmu setelah menyelesaikan permainan?</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${["Senang & Seru Sekali!", "Tertantang & Antusias!", "Lebih Percaya Diri Belajar Matematika", "Ingin Mengulang Tantangan Lagi"].map(mood => `
+                    <label class="cursor-pointer">
+                      <input type="radio" name="ref_q5" value="${mood}" ${r.q5 === mood ? 'checked' : ''} class="peer hidden" />
+                      <div class="peer-checked:bg-mysticBright peer-checked:border-gold bg-slate-800 border-2 border-black rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold text-white">
+                        ${mood}
+                      </div>
+                    </label>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="bg-void/85 p-4 rounded-xl border border-white/15 space-y-2">
+                <label class="block text-sm font-bold text-white">6. Apa yang akan kamu lakukan untuk meningkatkan pemahaman tentang lingkaran?</label>
+                <textarea id="ref-q6" rows="3" required placeholder="Tuliskan rencana belajarmu ke depan..."
+                  class="w-full p-3 rounded-xl bg-slate-900 border-2 border-slate-600 focus:border-gold text-white text-sm outline-none">${escapeHtml(r.q6)}</textarea>
+              </div>
+
+              <button type="submit" class="btn-comic bg-gold text-black w-full py-3.5 rounded-xl text-base font-extrabold">
+                <i class="fa-solid fa-paper-plane mr-2"></i> KIRIM REFLEKSI
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitReflectionForm(e) {
+      e.preventDefault();
+      const q1 = document.querySelector('input[name="ref_q1"]:checked')?.value || 5;
+      const q2 = document.getElementById("ref-q2").value;
+      const q3 = document.getElementById("ref-q3").value;
+      const q4 = document.querySelector('input[name="ref_q4"]:checked')?.value || 5;
+      const q5 = document.querySelector('input[name="ref_q5"]:checked')?.value || "Senang & Seru Sekali!";
+      const q6 = document.getElementById("ref-q6").value.trim();
+
+      const firstTime = !appState.reflection.submitted;
+      appState.reflection = {
+        submitted: true,
+        q1: Number(q1),
+        q2,
+        q3,
+        q4: Number(q4),
+        q5,
+        q6
+      };
+
+      if (!appState.completionDate) {
+        const now = new Date();
+        appState.completionDate = now.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+      }
+
+      SoundFX.fanfare();
+      if (firstTime) {
+        addReward(30, 25, "Menyelesaikan Refleksi Pembelajaran!");
+      } else {
+        saveState();
+      }
+      renderApp();
+    }
+
+    function getUnlockedBadges() {
+      const unlocked = [];
+      CHAPTERS_DATA.forEach(ch => {
+        if (appState.completedChapters.includes(ch.id)) {
+          unlocked.push(ch.badgeId);
+        }
+      });
+      const mcqDone = Object.values(appState.evalMcqAnswers).filter(a => a.submitted).length;
+      const essayDone = Object.values(appState.evalEssayAnswers).filter(a => a.submitted).length;
+      if (mcqDone >= 10 && essayDone >= 4) {
+        unlocked.push("math_champion");
+      }
+      return unlocked;
+    }
+
+    function viewAchievementsAndCertificate() {
+      const unlocked = getUnlockedBadges();
+      const lvl = getLevelInfo(appState.xp);
+      const score = calculateEvalScore();
+      const isPassed = score.total >= 70;
+      const certDate = appState.completionDate || new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+
+      return `
+        <div class="space-y-8">
+          <div class="grunge-card-gold p-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+              <div>
+                <span class="text-xs font-extrabold text-electricBright uppercase">SISTEM PANGKAT PETUALANG</span>
+                <h2 class="comic-title text-4xl text-gold">LEVEL ${lvl.level}: ${lvl.title.toUpperCase()}</h2>
+                <p class="text-xs text-slate-300">Total XP Saat Ini: <b class="text-white">${appState.xp} XP</b> • Kumpulkan XP dari Papan Monopoli, Ruang Belajar, & Evaluasi!</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+                <span class="px-2.5 py-1 rounded bg-void border ${lvl.level >= 1 ? 'border-gold text-gold' : 'border-slate-700 text-slate-500'}">Lv.1 Beginner</span>
+                <span class="px-2.5 py-1 rounded bg-void border ${lvl.level >= 2 ? 'border-gold text-gold' : 'border-slate-700 text-slate-500'}">Lv.2 Explorer</span>
+                <span class="px-2.5 py-1 rounded bg-void border ${lvl.level >= 3 ? 'border-gold text-gold' : 'border-slate-700 text-slate-500'}">Lv.3 Advanced</span>
+                <span class="px-2.5 py-1 rounded bg-void border ${lvl.level >= 4 ? 'border-gold text-gold' : 'border-slate-700 text-slate-500'}">Lv.4 Expert</span>
+                <span class="px-2.5 py-1 rounded bg-void border ${lvl.level >= 5 ? 'border-gold text-gold' : 'border-slate-700 text-slate-500'}">Lv.5 Master of Circles</span>
+              </div>
+            </div>
+            <div class="w-full h-3.5 bg-void rounded-full border-2 border-black overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-electric to-gold transition-all" style="width: ${lvl.progress}%"></div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="comic-title text-3xl text-gold mb-4">KOLEKSI LENCANA PENCAPAIAN (${unlocked.length} / 7 TERBUKA)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${ACHIEVEMENTS_META.map(b => {
+                const active = unlocked.includes(b.id);
+                return `
+                  <div class="grunge-card p-4 text-center space-y-2.5 transition ${active ? 'border-gold' : 'opacity-50 grayscale'}">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br ${b.color} border-3 border-black flex items-center justify-center text-2xl text-white shadow-lg">
+                      <i class="fa-solid ${b.icon}"></i>
+                    </div>
+                    <div class="font-comic text-2xl text-gold tracking-wide">${b.name}</div>
+                    <p class="text-xs text-slate-300">${b.desc}</p>
+                    <span class="inline-block text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${active ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-400'}">
+                      ${active ? 'TERBUKA' : 'TERKUNCI'}
+                    </span>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="comic-title text-3xl text-gold">SERTIFIKAT KELULUSAN DIGITAL</h3>
+                <p class="text-xs text-slate-300">
+                  ${isPassed
+                    ? "Selamat! Skor evaluasimu memenuhi syarat kelulusan (≥ 70)."
+                    : "Skor evaluasimu saat ini di bawah 70. Kamu memperoleh Sertifikat Partisipasi — selesaikan/ulangi evaluasi untuk meraih Sertifikat Kelulusan!"}
+                </p>
+              </div>
+              <button onclick="window.print()" class="btn-comic bg-gold text-black px-5 py-3 rounded-xl text-sm font-extrabold flex items-center gap-2">
+                <i class="fa-solid fa-print"></i>
+                <span>CETAK / UNDUH PDF SERTIFIKAT</span>
+              </button>
+            </div>
+
+            <div id="certificate-printable" class="bg-[#fdf8e7] text-slate-900 rounded-2xl border-8 border-double border-amber-700 p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+              <div class="absolute top-3 left-3 w-12 h-12 border-t-4 border-l-4 border-amber-700"></div>
+              <div class="absolute top-3 right-3 w-12 h-12 border-t-4 border-r-4 border-amber-700"></div>
+              <div class="absolute bottom-3 left-3 w-12 h-12 border-b-4 border-l-4 border-amber-700"></div>
+              <div class="absolute bottom-3 right-3 w-12 h-12 border-b-4 border-r-4 border-amber-700"></div>
+
+              <div class="text-center space-y-3 max-w-3xl mx-auto">
+                <div class="inline-flex items-center gap-2 bg-amber-900 text-amber-200 px-4 py-1 rounded-full text-xs font-extrabold tracking-widest uppercase">
+                  <i class="fa-solid fa-compass-drafting"></i>
+                  <span>LINGKARAN: THE MATHEMATICAL ADVENTURE</span>
+                </div>
+
+                <h1 class="font-comic text-4xl sm:text-5xl text-amber-900 tracking-wider pt-1">
+                  ${isPassed ? 'SERTIFIKAT PENYELESAIAN PEMBELAJARAN' : 'SERTIFIKAT PARTISIPASI PEMBELAJARAN'}
+                </h1>
+                <p class="text-xs sm:text-sm font-semibold text-slate-600 uppercase tracking-widest">
+                  Diberikan dengan bangga kepada:
+                </p>
+
+                <div class="py-2 border-b-2 border-amber-700/60">
+                  <div class="font-display font-extrabold text-2xl sm:text-4xl text-slate-950">
+                    ${escapeHtml(appState.player.name || "Peserta Didik")}
+                  </div>
+                  <div class="text-xs sm:text-sm font-bold text-amber-900 mt-1">
+                    Kelas: ${escapeHtml(appState.player.kelas || "-")} ${appState.player.school ? `• ${escapeHtml(appState.player.school)}` : ''}
+                  </div>
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed pt-1">
+                  Telah mengikuti dan menyelesaikan petualangan belajar interaktif pada mata pelajaran
+                  <b>Matematika Wajib SMA — Materi Lingkaran</b> melalui media edukasi
+                  <b>LINGKARAN: THE MATHEMATICAL ADVENTURE</b> dengan capaian hasil:
+                </p>
+
+                <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto py-2">
+                  <div class="bg-amber-100/90 border-2 border-amber-700 rounded-xl p-2.5">
+                    <div class="text-[10px] font-bold text-amber-900 uppercase">Skor Akhir</div>
+                    <div class="font-comic text-2xl text-slate-950">${score.total} / 100</div>
+                  </div>
+                  <div class="bg-amber-100/90 border-2 border-amber-700 rounded-xl p-2.5">
+                    <div class="text-[10px] font-bold text-amber-900 uppercase">Predikat</div>
+                    <div class="font-display font-extrabold text-sm sm:text-base text-slate-950 mt-0.5">${score.predicate}</div>
+                  </div>
+                  <div class="bg-amber-100/90 border-2 border-amber-700 rounded-xl p-2.5">
+                    <div class="text-[10px] font-bold text-amber-900 uppercase">Pangkat XP</div>
+                    <div class="font-display font-extrabold text-xs sm:text-sm text-amber-900 mt-1">${lvl.title}</div>
+                  </div>
+                </div>
+
+                ${!isPassed ? `
+                  <div class="bg-rose-100 border border-rose-400 text-rose-900 text-xs font-semibold px-3 py-1.5 rounded-lg inline-block">
+                    Rekomendasi: Ulangi Latihan Soal untuk mencapai skor kelulusan minimal 70.
+                  </div>
+                ` : ''}
+
+                <div class="pt-5 flex flex-wrap justify-between items-end gap-4 text-left text-xs text-slate-700">
+                  <div>
+                    <div>Tanggal Penyelesaian:</div>
+                    <div class="font-bold text-slate-950">${certDate}</div>
+                  </div>
+                  <div class="w-16 h-16 rounded-full bg-amber-800 text-amber-200 border-4 border-double border-amber-300 flex flex-col items-center justify-center text-center shadow">
+                    <i class="fa-solid fa-crown text-base"></i>
+                    <span class="text-[8px] font-extrabold leading-tight mt-0.5">VERIFIED<br>PI-PUNK</span>
+                  </div>
+                  <div class="text-right">
+                    <div class="font-marker text-base text-amber-900">Zed & Tim Matematika SMA</div>
+                    <div class="border-t border-slate-500 pt-1 font-bold text-slate-900">Penyelenggara Media Pembelajaran</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* -------------------------------------------------------------------------
+       10. UNIVERSAL MODAL HELPERS, INSTRUCTIONS & RESET CONFIRMATION
+       ------------------------------------------------------------------------- */
+    function openModal(htmlContent) {
+      const backdrop = document.getElementById("modal-backdrop");
+      const content = document.getElementById("modal-content");
+      if (backdrop && content) {
+        content.innerHTML = htmlContent;
+        backdrop.classList.remove("hidden");
+      }
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById("modal-backdrop");
+      if (backdrop) backdrop.classList.add("hidden");
+    }
+
+    function openHelpModal() {
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center gap-3 border-b border-white/15 pb-3">
+            <div class="w-11 h-11 rounded-xl bg-gold text-black border-2 border-black flex items-center justify-center text-xl">
+              <i class="fa-solid fa-scroll"></i>
+            </div>
+            <div>
+              <h3 class="comic-title text-3xl text-gold">PETUNJUK PERMAINAN</h3>
+              <p class="text-xs text-slate-300">Panduan Lengkap Menaklukkan Kota Misterius Lingkaran</p>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 text-xs sm:text-sm text-slate-200">
+            <div class="bg-void/85 p-3 rounded-xl border border-white/10">
+              <b class="text-gold">1. Alur Petualangan:</b> Isi identitas pemain (1–4 pemain), jelajahi <b>Papan Permainan Monopoli</b>, pelajari 6 bab di <b>Ruang Belajar</b>, kerjakan <b>Latihan Soal</b>, isi <b>Refleksi</b>, dan unduh <b>Sertifikat Kelulusan</b>.
+            </div>
+            <div class="bg-void/85 p-3 rounded-xl border border-white/10">
+              <b class="text-electricBright">2. Mekanisme Papan Monopoli (30 Petak):</b> Tekan tombol <b>ROLL DICE</b> untuk mengocok dadu (1–6). Pion berjalan otomatis dan memicu kartu tantangan sesuai jenis petak (Property Materi, Knowledge Card, Calculation Card, Mystery Card, Challenge Card, Bonus Point, Penalty, Mini Game, dan Reflection Point).
+            </div>
+            <div class="bg-void/85 p-3 rounded-xl border border-white/10">
+              <b class="text-emerald-400">3. Sistem Poin & Level:</b>
+              <ul class="list-disc list-inside mt-1 space-y-0.5 text-xs">
+                <li>Jawaban benar kuis standar: <b>+10 XP</b></li>
+                <li>Menyelesaikan tantangan sulit (Challenge Card): <b>+20 XP</b></li>
+                <li>Menyelesaikan 1 Bab di Ruang Belajar: <b>+50 XP</b> + Lencana Bab</li>
+                <li>Mencapai Petak #30 FINISH: <b>+100 XP</b> & Gelar <b>Master of Circles</b></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="text-right pt-2">
+            <button onclick="closeModal()" class="btn-comic bg-gold text-black px-5 py-2.5 rounded-xl text-xs font-extrabold">
+              Siap Bertualang!
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function confirmResetGame() {
+      openModal(`
+        <div class="text-center space-y-4">
+          <i class="fa-solid fa-triangle-exclamation text-5xl text-rose-500"></i>
+          <h3 class="comic-title text-3xl text-gold">KONFIRMASI RESET GAME</h3>
+          <p class="text-xs sm:text-sm text-slate-200">
+            Apakah kamu yakin ingin menghapus seluruh progress, skor XP, koin, jawaban evaluasi, dan memulai petualangan dari awal?
+          </p>
+          <div class="flex justify-center gap-3 pt-2">
+            <button onclick="closeModal()" class="btn-comic bg-slate-700 text-white px-5 py-2.5 rounded-xl text-xs font-bold">
+              Batal
+            </button>
+            <button onclick="executeResetGame()" class="btn-comic bg-maroonBright text-white px-5 py-2.5 rounded-xl text-xs font-bold">
+              Ya, Hapus & Ulangi Game
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function executeResetGame() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      closeModal();
+      SoundFX.wrong();
+      renderApp();
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    /* -------------------------------------------------------------------------
+       11. BOOTSTRAP APPLICATION ON LOAD
+       ------------------------------------------------------------------------- */
+    window.addEventListener("DOMContentLoaded", () => {
+      renderApp();
+    });
+  </script>
+</body>
+</html>
